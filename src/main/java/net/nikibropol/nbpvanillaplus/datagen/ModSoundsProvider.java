@@ -20,8 +20,6 @@ public class ModSoundsProvider extends FabricSoundsProvider {
         super(output, registriesFuture);
     }
 
-    private static final int MOD_TRACK_WEIGHT = 5;
-
     @Override
     protected void configure(HolderLookup.Provider registryLookup, SoundExporter exporter) {
         exporter.add(ModSounds.COBBLER_USE, SoundTypeBuilder.of(ModSounds.COBBLER_USE).subtitle("sounds.nbp-vanilla-plus.cobbler_use")
@@ -49,6 +47,9 @@ public class ModSoundsProvider extends FabricSoundsProvider {
         exporter.add(ModSounds.JUST_A_MEMORY, SoundTypeBuilder.of(ModSounds.JUST_A_MEMORY.value())
                 .sound(SoundTypeBuilder.RegistrationBuilder
                         .ofFile(Identifier.fromNamespaceAndPath(NBPVanillaPlus.MOD_ID, "just_a_memory")).stream(true)));
+        exporter.add(ModSounds.MUSIC_BOXY, SoundTypeBuilder.of(ModSounds.MUSIC_BOXY.value())
+                .sound(SoundTypeBuilder.RegistrationBuilder
+                        .ofFile(Identifier.fromNamespaceAndPath(NBPVanillaPlus.MOD_ID, "music_boxy")).stream(true)));
 
         ModAmbientSounds.playlists().forEach(playlist ->
                 playlist(exporter, playlist.event(), playlist.vanilla(), playlist.files().toArray(String[]::new)));
@@ -61,8 +62,7 @@ public class ModSoundsProvider extends FabricSoundsProvider {
         for (String file : files) {
             builder.sound(SoundTypeBuilder.RegistrationBuilder
                     .ofFile(Identifier.fromNamespaceAndPath(NBPVanillaPlus.MOD_ID, file))
-                    .stream(true)
-                    .weight(MOD_TRACK_WEIGHT));
+                    .stream(true)); // weight is in ModConfig
         }
         for (String vanilla : vanillaEvents) {
             builder.sound(SoundTypeBuilder.RegistrationBuilder

@@ -1,7 +1,8 @@
-package net.nikibropol.nbpvanillaplus.worldgen.biome.Biomes;
+package net.nikibropol.nbpvanillaplus.worldgen.biome.biomes;
 
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.minecraft.world.level.biome.Biomes;
+import net.nikibropol.nbpvanillaplus.config.ModConfig;
 
 public class PaleGardenMusicHandler {
 
@@ -16,7 +17,7 @@ public class PaleGardenMusicHandler {
 
             boolean inPale = client.level.getBiome(client.player.blockPosition()).is(Biomes.PALE_GARDEN);
 
-            if (inPale && !wasInPaleGarden) {
+            if (inPale && !wasInPaleGarden && ModConfig.get().music.stopMusicOnPaleGardenEnter) {
                 client.getMusicManager().stopPlaying();
             }
             wasInPaleGarden = inPale;

@@ -17,7 +17,6 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.nikibropol.nbpvanillaplus.NBPVanillaPlus;
 import net.nikibropol.nbpvanillaplus.block.ModBlocks;
-import net.nikibropol.nbpvanillaplus.datagen.ModJukeboxSongs;
 import net.nikibropol.nbpvanillaplus.entity.ModEntities;
 import net.nikibropol.nbpvanillaplus.food.ModFoods;
 import net.nikibropol.nbpvanillaplus.item.custom.*;
@@ -54,7 +53,24 @@ public class ModItems {
                               .rarity(Rarity.UNCOMMON)
             ));
 
-    public static final Item AMETHYST_UPGRADE_SMITHING_TEMPLATE = registerItem("amethyst_upgrade_smithing_template", Item::new);
+    public static final Item AMETHYST_UPGRADE_SMITHING_TEMPLATE = registerItem("amethyst_upgrade_smithing_template",
+            properties -> new ModSmithingTemplateItem(
+                    Component.translatable("tooltip.nbp-vanilla-plus.amethyst_upgrade_smithing_template.applies_to").withStyle(ChatFormatting.BLUE),
+                    Component.translatable("tooltip.nbp-vanilla-plus.amethyst_upgrade_smithing_template.ingredients").withStyle(ChatFormatting.BLUE),
+                    Component.translatable("tooltip.nbp-vanilla-plus.amethyst_upgrade_smithing_template.base_slot_description"),
+                    Component.translatable("tooltip.nbp-vanilla-plus.amethyst_upgrade_smithing_template.additions_slot_description"),
+                    List.of(),
+                    List.of(),
+                    properties.rarity(Rarity.UNCOMMON)
+            ) {
+                @Override
+                public void appendHoverText(ItemStack itemStack, Item.TooltipContext context, TooltipDisplay display,
+                                            Consumer<Component> builder, TooltipFlag tooltipFlag) {
+                    super.appendHoverText(itemStack, context, display, builder, tooltipFlag);
+                    builder.accept(Component.translatable("tooltip.nbp-vanilla-plus.amethyst_upgrade_smithing_template.crafting")
+                            .withStyle(ChatFormatting.GRAY));
+                }
+            });
 
     public static final Item ECHOBERRY = registerItem("echoberry",
             properties -> new BlockItem(ModBlocks.ECHO_VINES,
@@ -169,26 +185,21 @@ public static final Item DREAM_BREAD = registerItem("dream_bread",
     public static final Item DISC_FRAGMENT_LIGHT_BLUE_DREAMS = registerItem("disc_fragment_light_blue_dreams",
             properties -> new Item(properties.rarity(Rarity.UNCOMMON)));
     public static final Item ONLY_ONCE_MORE_MUSIC_DISC = registerItem("only_once_more_music_disc",
-            properties -> new Item(properties.jukeboxPlayable(ModJukeboxSongs.ONLY_ONCE_MORE_KEY)
-                    .stacksTo(1).rarity(Rarity.RARE)));
+            properties -> new Item(properties.stacksTo(1).rarity(Rarity.RARE)));
     public static final Item DUSK_TO_DAWN_MUSIC_DISC = registerItem("dusk_to_dawn_music_disc",
-            properties -> new Item(properties.jukeboxPlayable(ModJukeboxSongs.DUSK_TO_DAWN_KEY)
-                    .stacksTo(1).rarity(Rarity.RARE)));
+            properties -> new Item(properties.stacksTo(1).rarity(Rarity.RARE)));
     public static final Item BROKEN_ETERNITY_MUSIC_DISC = registerItem("broken_eternity_music_disc",
-            properties -> new Item(properties.jukeboxPlayable(ModJukeboxSongs.BROKEN_ETERNITY_KEY)
-                    .stacksTo(1).rarity(Rarity.UNCOMMON)));
+            properties -> new Item(properties.stacksTo(1).rarity(Rarity.UNCOMMON)));
     public static final Item SLEEPING_FOREST_MUSIC_DISC = registerItem("sleeping_forest_music_disc",
-            properties -> new Item(properties.jukeboxPlayable(ModJukeboxSongs.SLEEPING_FOREST_KEY)
-                    .stacksTo(1).rarity(Rarity.UNCOMMON)));
+            properties -> new Item(properties.stacksTo(1).rarity(Rarity.UNCOMMON)));
     public static final Item DREAMS_MUSIC_DISC = registerItem("dreams_music_disc",
-            properties -> new Item(properties.jukeboxPlayable(ModJukeboxSongs.DREAMS_KEY)
-                    .stacksTo(1).rarity(Rarity.RARE)));
+            properties -> new Item(properties.stacksTo(1).rarity(Rarity.RARE)));
     public static final Item INTO_SILENCE_MUSIC_DISC = registerItem("into_silence_music_disc",
-            properties -> new Item(properties.jukeboxPlayable(ModJukeboxSongs.INTO_SILENCE_KEY)
-                    .stacksTo(1).rarity(Rarity.RARE)));
+            properties -> new Item(properties.stacksTo(1).rarity(Rarity.RARE)));
     public static final Item JUST_A_MEMORY_MUSIC_DISC = registerItem("just_a_memory_music_disc",
-            properties -> new Item(properties.jukeboxPlayable(ModJukeboxSongs.JUST_A_MEMORY_KEY)
-                    .stacksTo(1).rarity(Rarity.RARE)));
+            properties -> new Item(properties.stacksTo(1).rarity(Rarity.RARE)));
+    public static final Item MUSIC_BOXY_MUSIC_DISC = registerItem("music_boxy_music_disc",
+            properties -> new Item(properties.stacksTo(1).rarity(Rarity.RARE)));
 
     public static final Item DREAM_GREEN_WOOD_SIGN = registerItem("dream_green_wood_sign",
             properties -> new SignItem(ModBlocks.DREAM_GREEN_WOOD_SIGN, ModBlocks.DREAM_GREEN_WOOD_WALL_SIGN, properties.stacksTo(16)));
@@ -217,6 +228,21 @@ public static final Item DREAM_BREAD = registerItem("dream_bread",
                     Component.translatable("item.nbp-vanilla-plus.light_scanner.desc1").withStyle(ChatFormatting.GRAY),
                     Component.translatable("item.nbp-vanilla-plus.light_scanner.desc2").withStyle(ChatFormatting.GRAY),
                     Component.translatable("item.nbp-vanilla-plus.light_scanner.desc3").withStyle(ChatFormatting.DARK_GRAY)));
+    public static final Item BIOME_TRACKER = registerItem("biome_tracker",
+            properties -> new BiomeTrackerItem(properties.stacksTo(1).rarity(Rarity.UNCOMMON),
+                    Component.translatable("item.nbp-vanilla-plus.biome_tracker.desc").withStyle(ChatFormatting.GRAY)));
+    public static final Item PORTAL_COMPASS = registerItem("portal_compass",
+            properties -> new PortalCompassItem(properties.stacksTo(1).rarity(Rarity.UNCOMMON),
+                    Component.translatable("item.nbp-vanilla-plus.portal_compass.desc").withStyle(ChatFormatting.GRAY)));
+
+    public static final Item DREAM_ARMOR_TRIM = registerItem("dream_armor_trim_smithing_template",
+            properties -> SmithingTemplateItem.createArmorTrimTemplate(properties.rarity(Rarity.UNCOMMON)));
+    public static final Item DROWNED_DREAM_ARMOR_TRIM = registerItem("drowned_dream_armor_trim_smithing_template",
+            properties -> SmithingTemplateItem.createArmorTrimTemplate(properties.rarity(Rarity.UNCOMMON)));
+    public static final Item CREAKED_ARMOR_TRIM = registerItem("creaked_armor_trim_smithing_template",
+            properties -> SmithingTemplateItem.createArmorTrimTemplate(properties.rarity(Rarity.UNCOMMON)));
+    public static final Item SCULKED_ARMOR_TRIM = registerItem("sculked_armor_trim_smithing_template",
+            properties -> SmithingTemplateItem.createArmorTrimTemplate(properties.rarity(Rarity.UNCOMMON)));
 
 
     public static ResourceKey<Item> getRK(Item item) {

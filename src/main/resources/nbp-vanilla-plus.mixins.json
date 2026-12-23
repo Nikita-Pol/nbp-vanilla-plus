@@ -4,13 +4,16 @@
   "compatibilityLevel": "JAVA_25",
   "mixins": [
     "BlockEntityTypeAccessor",
+    "BonemealableFeaturePlacerBlockMixin",
+    "BoneMealItemMixin",
     "CreakingHeartDecoratorMixin",
     "CreakingHeartSpawnMixin",
     "EntityMixin",
     "ExampleMixin",
     "LivingEntityMixin",
+    "ServerLevelMixin",
     "SlotMixin",
-    "SodiumShaderMixin",
+    "VegetationPatchFeatureMixin",
     "VibrationListenerMixin"
   ],
   "injectors": {
@@ -23,7 +26,10 @@
     "AbstractClientPlayerMixin",
     "AtmosphericFogEnvironmentMixin",
     "FogRendererMixin",
+    "LevelEventHandlerMixin",
     "PlayerSwingMixin",
-    "SkyRendererMixin"
+    "SkyRendererMixin",
+    "SoundMixin",
+    "SodiumShaderMixin"
   ]
 }

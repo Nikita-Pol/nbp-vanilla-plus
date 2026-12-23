@@ -18,6 +18,7 @@ public class ModSounds {
     public static final Holder.Reference<SoundEvent> DREAMS = registerSoundEventAsHolder("dreams");
     public static final Holder.Reference<SoundEvent> INTO_SILENCE = registerSoundEventAsHolder("into_silence");
     public static final Holder.Reference<SoundEvent> JUST_A_MEMORY = registerSoundEventAsHolder("just_a_memory");
+    public static final Holder.Reference<SoundEvent> MUSIC_BOXY = registerSoundEventAsHolder("music_boxy");
 
     public static Holder.Reference<SoundEvent> registerSoundEventAsHolder(String name) {
         Identifier id = Identifier.fromNamespaceAndPath(NBPVanillaPlus.MOD_ID, name);

@@ -12,11 +12,10 @@ import net.minecraft.world.clock.ClockManager;
 import net.minecraft.world.clock.WorldClock;
 import net.minecraft.world.clock.WorldClocks;
 import net.minecraft.world.level.biome.Biomes;
+import net.nikibropol.nbpvanillaplus.config.ModConfig;
 import net.nikibropol.nbpvanillaplus.tags.ModTags;
 
 public class PaleFogClient {
-    private static final int RADIUS = 8;       // horizontal radius
-    private static final int FULL_AT = 480;     // Amount of blocks for full intensity
     private static float intensity = 0f, target = 0f;
 
     public static float intensity() { return intensity; }
@@ -24,12 +23,18 @@ public class PaleFogClient {
     public static void register() {
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
             ClientLevel level = client.level;
-            if (level == null || client.player == null) { intensity = 0f; target = 0f; return; }
+            if (level == null || client.player == null) { intensity = 0f; target = 0f;
+                return; }
             if (level.getGameTime() % 10 == 0) {
-                BlockPos pos = client.player.blockPosition();
-                float treeTarget = Mth.clamp(count(level, pos) / (float) FULL_AT, 0f, 1f);
-                float biomeTarget = level.getBiome(pos).is(Biomes.PALE_GARDEN) ? 1f : 0f;
-                target = Math.max(treeTarget, biomeTarget);
+                ModConfig.PaleGarden config = ModConfig.get().paleGarden;
+                if (!config.customPaleGarden) {
+                    target = 0f;
+                } else {
+                    BlockPos pos = client.player.blockPosition();
+                    float treeTarget = Mth.clamp(count(level, pos) / (float) config.blocksForFullEffect, 0f, 1f);
+                    float biomeTarget = level.getBiome(pos).is(Biomes.PALE_GARDEN) ? 1f : 0f;
+                    target = Math.max(treeTarget, biomeTarget);
+                }
             }
             float speed = target > intensity ? 0.1f : 0.025f; // Fast arrive : Slow disappear
             intensity += (target - intensity) * speed; //Smooth transition
@@ -37,11 +42,12 @@ public class PaleFogClient {
     }
 
     private static int count(ClientLevel level, BlockPos blockPos) {
+        ModConfig.PaleGarden config = ModConfig.get().paleGarden;
         int number = 0;
         BlockPos.MutableBlockPos mutableBlockPos = new BlockPos.MutableBlockPos();
-        for (int x = -RADIUS; x <= RADIUS; x++)
-            for (int y = -4; y <= 6; y++)
-                for (int z = -RADIUS; z <= RADIUS; z++) {
+        for (int x = -config.radius; x <= config.radius; x++)
+            for (int y = -config.scanDown; y <= config.scanUp; y++)
+                for (int z = -config.radius; z <= config.radius; z++) {
                     mutableBlockPos.set(blockPos.getX() + x, blockPos.getY() + y, blockPos.getZ() + z);
                     if (level.getBlockState(mutableBlockPos).is(ModTags.Blocks.PALE_FOG_SOURCES)) number++;
                 }
@@ -69,6 +75,8 @@ public class PaleFogClient {
     private static ClientLevel cachedFor;
 
     public static float greyAmount() {
+        if (!ModConfig.get().paleGarden.nightGreyMode) return 0f;
+
         Minecraft minecraft = Minecraft.getInstance();
         ClientLevel level = minecraft.level;
         ClientPacketListener connection = minecraft.getConnection();
@@ -83,6 +91,7 @@ public class PaleFogClient {
 
         ClockManager clocks = connection.clockManager();
         long ticks = clocks.getTotalTicks(cachedClock);
+
         return intensity() * nightFactor(ticks);
     }
 }

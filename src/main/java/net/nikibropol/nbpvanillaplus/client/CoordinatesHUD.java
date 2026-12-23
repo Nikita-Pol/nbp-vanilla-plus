@@ -9,6 +9,7 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.nikibropol.nbpvanillaplus.NBPVanillaPlus;
+import net.nikibropol.nbpvanillaplus.config.ModConfig;
 
 public class CoordinatesHUD {
     public static void register() {
@@ -21,11 +22,12 @@ public class CoordinatesHUD {
 
     private static void render(GuiGraphicsExtractor graphics, DeltaTracker tickCounter) {
         Minecraft mc = Minecraft.getInstance();
-        if (mc.player == null || mc.gui.hud.isHidden()) return;
+        if (mc.player == null || mc.gui.hud.isHidden())
+            return;
 
-        ItemStack main = mc.player.getMainHandItem();
-        ItemStack off = mc.player.getOffhandItem();
-        if (!main.is(Items.COMPASS) && !off.is(Items.COMPASS)) return;
+        if (!UtilHUD.hasItem(mc.player, itemStack ->
+                itemStack.is(Items.COMPASS), ModConfig.get().hud.compassMode))
+            return;
 
         var pos = mc.player.blockPosition();
         String text = String.format("X: %d  Y: %d  Z: %d", pos.getX(), pos.getY(), pos.getZ());
@@ -35,7 +37,7 @@ public class CoordinatesHUD {
         int screenHeight = graphics.guiHeight();
 
         int x = (screenWidth - textWidth) / 2;
-        int y = screenHeight - 81;
+        int y = screenHeight - ModConfig.get().hud.compassCoordinatesOffsetY;
 
         graphics.text(mc.font, text, x, y, -1, true);
     }

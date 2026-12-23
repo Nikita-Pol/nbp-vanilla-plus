@@ -8,6 +8,8 @@ import net.minecraft.client.data.models.MultiVariant;
 import net.minecraft.client.data.models.blockstates.MultiVariantGenerator;
 import net.minecraft.client.data.models.model.*;
 import net.minecraft.client.renderer.block.dispatch.Variant;
+import net.minecraft.client.renderer.item.properties.numeric.CompassAngle;
+import net.minecraft.client.renderer.item.properties.numeric.CompassAngleState;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.random.WeightedList;
 import net.minecraft.world.item.DyeColor;
@@ -159,6 +161,7 @@ public class ModModelProvider extends FabricModelProvider {
 
         for (DyeColor color : DyeColor.values()) {
             ModBlockModelGenerators.createReinforcedShulkerBox(blockModelGenerators, ModBlocks.REINFORCED_SHULKER_BOXES.get(color), color);
+            ModBlockModelGenerators.generateAmethystBed(blockModelGenerators, ModBlocks.AMETHYST_BEDS.get(color), color);
         }
         ModBlockModelGenerators.createReinforcedShulkerBox(blockModelGenerators, ModBlocks.REINFORCED_SHULKER_BOX, null);
 
@@ -170,6 +173,9 @@ public class ModModelProvider extends FabricModelProvider {
         itemModelGenerators.generateFlatItem(ModItems.FUSED_ECHO_SHARD, ModelTemplates.FLAT_ITEM);
         generateRecoveryShardModels(itemModelGenerators); // Generating Recovery Shard Models
         generateLightScannerModels(itemModelGenerators);
+        itemModelGenerators.generateFlatItem(ModItems.BIOME_TRACKER, ModelTemplates.FLAT_ITEM);
+        generatePortalCompass(itemModelGenerators);
+
         itemModelGenerators.generateFlatItem(ModItems.ECHO_SCRAP, ModelTemplates.FLAT_ITEM);
         itemModelGenerators.generateFlatItem(ModItems.ECHO_INGOT, ModelTemplates.FLAT_ITEM);
 
@@ -222,7 +228,6 @@ public class ModModelProvider extends FabricModelProvider {
         itemModelGenerators.generateFlatItem(ModItems.BUNCH_OF_FLOWTAREM, ModelTemplates.FLAT_ITEM);
         itemModelGenerators.generateFlatItem(ModItems.BUNCH_OF_RESIN_FLOWTAREM, ModelTemplates.FLAT_ITEM);
 
-
         itemModelGenerators.generateFlatItem(ModBlocks.DREAM_PETALS_GREEN.asItem(), ModelTemplates.FLAT_ITEM);
         itemModelGenerators.generateFlatItem(ModBlocks.DREAM_PETALS_BLUE.asItem(), ModelTemplates.FLAT_ITEM);
         itemModelGenerators.generateFlatItem(ModBlocks.DREAM_PETALS_LIGHT_BLUE.asItem(), ModelTemplates.FLAT_ITEM);
@@ -243,6 +248,7 @@ public class ModModelProvider extends FabricModelProvider {
         itemModelGenerators.generateFlatItem(ModItems.DREAMS_MUSIC_DISC, ModelTemplates.FLAT_ITEM);
         itemModelGenerators.generateFlatItem(ModItems.INTO_SILENCE_MUSIC_DISC, ModelTemplates.FLAT_ITEM);
         itemModelGenerators.generateFlatItem(ModItems.JUST_A_MEMORY_MUSIC_DISC, ModelTemplates.FLAT_ITEM);
+        itemModelGenerators.generateFlatItem(ModItems.MUSIC_BOXY_MUSIC_DISC, ModelTemplates.FLAT_ITEM);
 
         itemModelGenerators.generateFlatItem(ModItems.DREAM_GREEN_WOOD_SIGN, ModelTemplates.FLAT_ITEM);
         itemModelGenerators.generateFlatItem(ModItems.DREAM_GREEN_WOOD_HANGING_SIGN, ModelTemplates.FLAT_ITEM);
@@ -254,6 +260,11 @@ public class ModModelProvider extends FabricModelProvider {
         itemModelGenerators.generateFlatItem(ModItems.DREAM_LIGHT_BLUE_WOOD_HANGING_SIGN, ModelTemplates.FLAT_ITEM);
 
         itemModelGenerators.generateFlatItem(ModItems.ECHO_CREAKING_SPAWN_EGG, ModelTemplates.FLAT_ITEM);
+
+        itemModelGenerators.generateFlatItem(ModItems.DREAM_ARMOR_TRIM, ModelTemplates.FLAT_ITEM);
+        itemModelGenerators.generateFlatItem(ModItems.DROWNED_DREAM_ARMOR_TRIM, ModelTemplates.FLAT_ITEM);
+        itemModelGenerators.generateFlatItem(ModItems.CREAKED_ARMOR_TRIM, ModelTemplates.FLAT_ITEM);
+        itemModelGenerators.generateFlatItem(ModItems.SCULKED_ARMOR_TRIM, ModelTemplates.FLAT_ITEM);
 
 
     }

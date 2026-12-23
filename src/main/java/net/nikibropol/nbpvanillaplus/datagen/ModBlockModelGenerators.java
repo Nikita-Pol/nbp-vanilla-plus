@@ -1,5 +1,8 @@
 package net.nikibropol.nbpvanillaplus.datagen;
 
+import org.joml.Vector3f;
+import net.minecraft.world.level.block.state.properties.BedPart;
+import net.minecraft.world.level.block.Blocks;
 import com.mojang.math.Quadrant;
 import com.mojang.math.Transformation;
 import net.minecraft.client.data.models.BlockModelGenerators;
@@ -73,6 +76,34 @@ public class ModBlockModelGenerators extends BlockModelGenerators{
         );
     }
 
+
+    private static final ModelTemplate AMETHYST_BED_HEAD = new ModelTemplate(
+            Optional.of(NBPVanillaPlus.id("block/template_amethyst_bed_head")),
+            Optional.empty(),
+            TextureSlot.UP, TextureSlot.EAST, TextureSlot.WEST
+    );
+
+    private static final ModelTemplate AMETHYST_BED_FOOT = new ModelTemplate(
+            Optional.of(NBPVanillaPlus.id("block/template_amethyst_bed_foot")),
+            Optional.empty(),
+            TextureSlot.UP, TextureSlot.EAST, TextureSlot.WEST, TextureSlot.SOUTH
+    );
+
+    // the mattress uses vanilla bed textures of the same color
+    public static void generateAmethystBed(BlockModelGenerators blockModelGenerators, Block bed, DyeColor color) {
+        Block vanillaBed = Blocks.BED.pick(color);
+        Identifier head = AMETHYST_BED_HEAD.createWithSuffix(bed, "_head",
+                TextureMapping.bed(vanillaBed, BedPart.HEAD), blockModelGenerators.modelOutput);
+        Identifier foot = AMETHYST_BED_FOOT.createWithSuffix(bed, "_foot",
+                TextureMapping.bed(vanillaBed, BedPart.FOOT), blockModelGenerators.modelOutput);
+
+        blockModelGenerators.blockStateOutput.accept(BlockModelGenerators.createBed(bed,
+                BlockModelGenerators.plainVariant(head), BlockModelGenerators.plainVariant(foot)));
+
+        Transformation footTransformation = new Transformation(new Vector3f(0.0F, 0.0F, 1.0F), null, null, null);
+        blockModelGenerators.itemModelOutput.accept(bed.asItem(), ItemModelUtils.composite(
+                ItemModelUtils.plainModel(head), ItemModelUtils.plainModel(foot, footTransformation)));
+    }
 
     private static final ModelTemplate DREAM_PETALS_1 = new ModelTemplate(
             Optional.of(Identifier.fromNamespaceAndPath(

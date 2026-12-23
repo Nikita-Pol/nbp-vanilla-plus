@@ -222,5 +222,8 @@ public class ModBlockTagsProvider extends FabricTagsProvider.BlockTagsProvider {
                 .add(ModBlocks.getRK(Blocks.CLOSED_EYEBLOSSOM))
                 .add(ModBlocks.getRK(Blocks.CREAKING_HEART))
                 .add(ModBlocks.getRK(ModBlocks.ECHO_CREAKING_HEART));
+
+        tag(ModTags.Blocks.SPEED_PATHS)
+                .add(ModBlocks.getRK(Blocks.DIRT_PATH));
     }
 }

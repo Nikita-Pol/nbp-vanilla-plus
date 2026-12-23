@@ -148,5 +148,16 @@ public class ModItemTagsProvider extends FabricTagsProvider.ItemTagsProvider {
                 .add(ModItems.getRK(ModBlocks.DREAM_PURPLE_SAPLING.asItem()))
                 .add(ModItems.getRK(ModBlocks.DREAM_BLUE_SAPLING.asItem()))
                 .add(ModItems.getRK(ModBlocks.DREAM_LIGHT_BLUE_SAPLING.asItem()));
+
+        tag(ModTags.Items.MOB_XP_BOOST_ENCHANTABLE)
+                .forceAddTag(ItemTags.WEAPON_ENCHANTABLE)
+                .forceAddTag(ItemTags.BOW_ENCHANTABLE)
+                .forceAddTag(ItemTags.CROSSBOW_ENCHANTABLE)
+                .forceAddTag(ItemTags.TRIDENT_ENCHANTABLE);
+
+        tag(ModTags.Items.BLOCK_XP_BOOST_ENCHANTABLE)
+                .forceAddTag(ItemTags.PICKAXES)
+                .forceAddTag(ItemTags.HOES);
+
     }
 }

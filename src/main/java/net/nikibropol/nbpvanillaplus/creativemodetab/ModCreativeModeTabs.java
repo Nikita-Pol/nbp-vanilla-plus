@@ -22,6 +22,11 @@ public class ModCreativeModeTabs {
                         output.accept(ModItems.AMETHYST_UPGRADE_SMITHING_TEMPLATE);
                         output.accept(ModItems.ECHO_UPGRADE_SMITHING_TEMPLATE);
 
+                        output.accept(ModItems.DREAM_ARMOR_TRIM);
+                        output.accept(ModItems.DROWNED_DREAM_ARMOR_TRIM);
+                        output.accept(ModItems.CREAKED_ARMOR_TRIM);
+                        output.accept(ModItems.SCULKED_ARMOR_TRIM);
+
                         output.accept(ModItems.ECHO_FRAGMENT);
                         output.accept(ModItems.FUSED_ECHO_SHARD);
                         output.accept(ModItems.RECOVERY_SHARD);
@@ -75,6 +80,8 @@ public class ModCreativeModeTabs {
                         output.accept(ModItems.BUNCH_OF_RESIN_FLOWTAREM);
 
                         output.accept(ModItems.LIGHT_SCANNER);
+                        output.accept(ModItems.BIOME_TRACKER);
+                        output.accept(ModItems.PORTAL_COMPASS);
                         output.accept(ModItems.COBBLER);
                         output.accept(ModItems.EXTENDER);
 
@@ -85,6 +92,7 @@ public class ModCreativeModeTabs {
                         output.accept(ModItems.SLEEPING_FOREST_MUSIC_DISC);
                         output.accept(ModItems.JUST_A_MEMORY_MUSIC_DISC);
                         output.accept(ModItems.DREAMS_MUSIC_DISC);
+                        output.accept(ModItems.MUSIC_BOXY_MUSIC_DISC);
 
                         output.accept(ModBlocks.SUSPICIOUS_DIRT);
                         output.accept(ModBlocks.REINFORCED_OBSIDIAN);
@@ -187,6 +195,9 @@ public class ModCreativeModeTabs {
                         output.accept(ModBlocks.REINFORCED_SHULKER_BOX);
                         for (DyeColor color : DyeColor.values()) {
                             output.accept(ModBlocks.REINFORCED_SHULKER_BOXES.get(color));
+                        }
+                        for (DyeColor color : DyeColor.values()) {
+                            output.accept(ModBlocks.AMETHYST_BEDS.get(color));
                         }
 
                         output.accept(ModItems.ECHO_CREAKING_SPAWN_EGG);

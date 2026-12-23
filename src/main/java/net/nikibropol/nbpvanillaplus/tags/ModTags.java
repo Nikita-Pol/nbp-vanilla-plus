@@ -1,5 +1,6 @@
 package net.nikibropol.nbpvanillaplus.tags;
 
+import net.minecraft.core.Holder;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.tags.TagKey;
@@ -23,21 +24,14 @@ public class ModTags {
         public static final TagKey<Block> DREAM_BLUE_LOGS = createTag("dream_blue_logs");
         public static final TagKey<Block> DREAM_LIGHT_BLUE_LOGS = createTag("dream_light_blue_logs");
 
-        public static final TagKey<Block> AMETHYST_BUSH_PLACEABLE = TagKey.create(
-                Registries.BLOCK,
-                Identifier.fromNamespaceAndPath(NBPVanillaPlus.MOD_ID, "amethyst_bush_placeable")
-        );
-        public static final TagKey<Block> ECHO_VINES_PLACEABLE = TagKey.create(
-                Registries.BLOCK,
-                Identifier.fromNamespaceAndPath(NBPVanillaPlus.MOD_ID, "echo_vines_placeable")
-        );
-        public static final TagKey<Block> DREAM_PETALS = TagKey.create(
-                Registries.BLOCK,
-                Identifier.fromNamespaceAndPath(NBPVanillaPlus.MOD_ID, "dream_petals")
-        );
+        public static final TagKey<Block> AMETHYST_BUSH_PLACEABLE = createTag("amethyst_bush_placeable");
+        public static final TagKey<Block> ECHO_VINES_PLACEABLE = createTag("echo_vines_placeable");
 
-        public static final TagKey<Block> PALE_FOG_SOURCES = TagKey.create(Registries.BLOCK,
-                Identifier.fromNamespaceAndPath(NBPVanillaPlus.MOD_ID, "pale_fog_sources"));
+        public static final TagKey<Block> DREAM_PETALS = createTag("dream_petals");
+
+        public static final TagKey<Block> PALE_FOG_SOURCES = createTag("pale_fog_sources");
+
+        public static final TagKey<Block> SPEED_PATHS = createTag("speed_paths");
 
         private static TagKey<Block> createTag(String name){
             return  TagKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath(NBPVanillaPlus.MOD_ID, name));
@@ -51,6 +45,8 @@ public class ModTags {
         public static final TagKey<Item> DREAM_LIGHT_BLUE_LOGS = createTag("dream_light_blue_logs");
 
         public static final TagKey<Item> ECHO_REPAIR = createTag("echo_repair");
+        public static final TagKey<Item> MOB_XP_BOOST_ENCHANTABLE = createTag("mob_xp_boost_enchantable");
+        public static final TagKey<Item> BLOCK_XP_BOOST_ENCHANTABLE = createTag("block_xp_boost_enchantable");
 
         private static TagKey<Item> createTag(String name){
             return  TagKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath(NBPVanillaPlus.MOD_ID, name));

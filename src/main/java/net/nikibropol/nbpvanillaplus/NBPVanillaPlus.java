@@ -1,5 +1,8 @@
 package net.nikibropol.nbpvanillaplus;
 
+import net.nikibropol.nbpvanillaplus.event.DreamscapeSleep;
+import me.shedaniel.autoconfig.AutoConfig;
+import me.shedaniel.autoconfig.serializer.GsonConfigSerializer;
 import net.fabricmc.api.ModInitializer;
 
 import net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry;
@@ -12,6 +15,7 @@ import net.nikibropol.nbpvanillaplus.block.entity.ModBlockEntities;
 import net.nikibropol.nbpvanillaplus.block.state.properties.ModWoodType;
 import net.nikibropol.nbpvanillaplus.client.ClockHUD;
 import net.nikibropol.nbpvanillaplus.client.CoordinatesHUD;
+import net.nikibropol.nbpvanillaplus.config.ModConfig;
 import net.nikibropol.nbpvanillaplus.effect.EchoArmorEffects;
 import net.nikibropol.nbpvanillaplus.entity.client.EchoArrowRenderer;
 import net.nikibropol.nbpvanillaplus.creativemodetab.ModCreativeModeTabs;
@@ -27,10 +31,12 @@ import net.nikibropol.nbpvanillaplus.registries.*;
 import net.nikibropol.nbpvanillaplus.sound.ModAmbientSounds;
 import net.nikibropol.nbpvanillaplus.entity.ModEntities;
 import net.nikibropol.nbpvanillaplus.item.ModItems;
+import net.nikibropol.nbpvanillaplus.item.ModJukeboxComponents;
 import net.nikibropol.nbpvanillaplus.sound.ModSounds;
 import net.nikibropol.nbpvanillaplus.stat.ModStats;
 import net.nikibropol.nbpvanillaplus.villager.ModVillagers;
 import net.nikibropol.nbpvanillaplus.worldgen.dimension.ModPortals;
+import net.nikibropol.nbpvanillaplus.worldgen.dimension.PortalLocations;
 import net.nikibropol.nbpvanillaplus.worldgen.gen.ModWorldGeneration;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -44,12 +50,16 @@ public class NBPVanillaPlus implements ModInitializer {
 
 	@Override
 	public void onInitialize() {
+		AutoConfig.register(ModConfig.class, GsonConfigSerializer::new);
+
 		ModCreativeModeTabs.registerModCreativeTabs();
 
 		CreakingBuff.register();
+		DreamscapeSleep.register();
 
 
 		ModItems.registerModItems();
+		ModJukeboxComponents.registerJukeboxComponents();
 		ModBlocks.registerBlockTypes();
 		ModBlocks.registerModBlocks();
 
@@ -84,6 +94,7 @@ public class NBPVanillaPlus implements ModInitializer {
 		ModBlockEntities.registerBlockEntities();
 
 		ModPortals.registerPortals();
+		PortalLocations.registerPortalLocations();
 
 		FabricDefaultAttributeRegistry.register(ECHO_CREAKING, EchoCreaking.createAttributes());
 

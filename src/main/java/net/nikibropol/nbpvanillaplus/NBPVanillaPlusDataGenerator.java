@@ -49,6 +49,8 @@ public class NBPVanillaPlusDataGenerator implements DataGeneratorEntrypoint {
 		registryBuilder.add(Registries.DAMAGE_TYPE, ModDamageTypes::bootstrap);
 		registryBuilder.add(Registries.VILLAGER_TRADE, ModVillagerTrades::bootstrap);
 		registryBuilder.add(Registries.TRADE_SET, ModTradeSets::bootstrap);
+		registryBuilder.add(Registries.ENCHANTMENT, ModEnchantments::bootstrap);
+		registryBuilder.add(Registries.TRIM_PATTERN, ModTrimPatterns::bootstrap);
 
 		registryBuilder.add(Registries.CONFIGURED_FEATURE, ModConfiguredFeatures::bootstrap);
 		registryBuilder.add(Registries.PLACED_FEATURE, ModPlacedFeatures::bootstrap);

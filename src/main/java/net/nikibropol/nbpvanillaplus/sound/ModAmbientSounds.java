@@ -6,12 +6,14 @@ import net.fabricmc.fabric.api.biome.v1.ModificationPhase;
 import net.minecraft.core.Holder;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.sounds.Musics;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.attribute.BackgroundMusic;
 import net.minecraft.world.attribute.EnvironmentAttributes;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.biome.Biomes;
 import net.nikibropol.nbpvanillaplus.NBPVanillaPlus;
+import net.nikibropol.nbpvanillaplus.config.ModConfig;
 import net.nikibropol.nbpvanillaplus.worldgen.biome.ModBiomes;
 
 import java.util.*;
@@ -46,6 +48,12 @@ public class ModAmbientSounds {
                 Biomes.OCEAN, Biomes.COLD_OCEAN, Biomes.DEEP_COLD_OCEAN, Biomes.DEEP_FROZEN_OCEAN,
                 Biomes.DEEP_LUKEWARM_OCEAN, Biomes.DEEP_OCEAN, Biomes.FROZEN_OCEAN,
                 Biomes.LUKEWARM_OCEAN, Biomes.WARM_OCEAN, Biomes.MUSHROOM_FIELDS);
+        track("it_feels_like_the_end_of_the_story", Biomes.THE_END,
+                Biomes.END_BARRENS, Biomes.END_HIGHLANDS, Biomes.END_MIDLANDS, Biomes.SMALL_END_ISLANDS);
+        track("time_to_break_the_ice", Biomes.SNOWY_BEACH, Biomes.SNOWY_TAIGA, Biomes.SNOWY_PLAINS, Biomes.SNOWY_SLOPES,
+                Biomes.ICE_SPIKES, Biomes.FROZEN_OCEAN, Biomes.FROZEN_PEAKS, Biomes.FROZEN_RIVER, Biomes.DEEP_FROZEN_OCEAN);
+        track("crystallized_caves_minecraft", Biomes.ICE_SPIKES, Biomes.FROZEN_PEAKS, Biomes.SNOWY_SLOPES,Biomes.SNOWY_BEACH,
+                Biomes.FROZEN_OCEAN, Biomes.DEEP_FROZEN_OCEAN, Biomes.FROZEN_RIVER, Biomes.DRIPSTONE_CAVES);
 
         track("break_time", ModBiomes.DREAM_BLUE);
         track("lets_be_happy", ModBiomes.DREAM_PURPLE);
@@ -88,11 +96,16 @@ public class ModAmbientSounds {
         vanilla("music.overworld.bamboo_jungle", Biomes.BAMBOO_JUNGLE);
         vanilla("music.overworld.sparse_jungle", Biomes.SPARSE_JUNGLE);
         vanilla("music.overworld.old_growth_taiga", Biomes.OLD_GROWTH_PINE_TAIGA, Biomes.OLD_GROWTH_SPRUCE_TAIGA);
+        vanilla("music.overworld.frozen_peaks", Biomes.FROZEN_PEAKS);
+        vanilla("music.overworld.snowy_slopes", Biomes.SNOWY_SLOPES);
+        vanilla("music.end", Biomes.THE_END, Biomes.END_BARRENS, Biomes.END_HIGHLANDS,
+                Biomes.END_MIDLANDS, Biomes.SMALL_END_ISLANDS);
 
         //=============================================================================================================
         // Custom Biomes Music
         noGameMusic(ModBiomes.DREAM_BLUE, ModBiomes.DREAM_PURPLE, ModBiomes.DREAM_LIGHT_BLUE, ModBiomes.DREAM_GREEN,
-                Biomes.PALE_GARDEN);
+                Biomes.PALE_GARDEN, Biomes.THE_END, Biomes.END_BARRENS, Biomes.END_HIGHLANDS,
+                Biomes.END_MIDLANDS, Biomes.SMALL_END_ISLANDS);
     }
 
 
@@ -130,7 +143,20 @@ public class ModAmbientSounds {
     private static void register(String id, Holder.Reference<SoundEvent> soundEvent,
                                  ResourceKey<Biome>... biomes) {
         BiomeModifications.create(Identifier.fromNamespaceAndPath(NBPVanillaPlus.MOD_ID, id))
-                .add(ModificationPhase.ADDITIONS, BiomeSelectors.includeByKey(biomes), context ->
-                        context.getAttributes().set(EnvironmentAttributes.BACKGROUND_MUSIC, new BackgroundMusic(soundEvent)));
+                .add(ModificationPhase.ADDITIONS, BiomeSelectors.includeByKey(biomes), context -> {
+                    ModConfig.MusicSettings config = ModConfig.get().music;
+                    boolean modBiome = biomes[0].identifier().getNamespace().equals(NBPVanillaPlus.MOD_ID);
+                    if (!modBiome && !config.modMusicInVanillaBiomes)
+                        return;
+                    if (!config.paleGardenMusic && Arrays.asList(biomes).contains(Biomes.PALE_GARDEN))
+                        return;
+                    BackgroundMusic music = new BackgroundMusic(soundEvent);
+                    String path = biomes[0].identifier().getPath();
+                    // keep vanilla underwater music
+                    if (path.contains("ocean") || path.contains("river")) {
+                        music = music.withUnderwater(Musics.UNDER_WATER);
+                    }
+                    context.getAttributes().set(EnvironmentAttributes.BACKGROUND_MUSIC, music);
+                });
     }
 }

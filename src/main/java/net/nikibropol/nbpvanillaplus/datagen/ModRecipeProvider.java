@@ -4,8 +4,10 @@ import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricRecipeProvider;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.data.recipes.*;
 import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.world.item.DyeColor;
@@ -335,6 +337,22 @@ public class ModRecipeProvider extends FabricRecipeProvider {
                         .group("light_scanner")
                         .save(output, "light_scanner_craft");
 
+                shapeless(RecipeCategory.TOOLS, ModItems.BIOME_TRACKER)
+                        .requires(ModItems.FUSED_ECHO_SHARD)
+                        .requires(ModItems.AMETHYST_UPGRADE_SMITHING_TEMPLATE)
+                        .requires(Items.COMPASS)
+                        .unlockedBy(getHasName(ModItems.FUSED_ECHO_SHARD), has(ModItems.FUSED_ECHO_SHARD))
+                        .unlockedBy(getHasName(ModItems.AMETHYST_UPGRADE_SMITHING_TEMPLATE), has(ModItems.AMETHYST_UPGRADE_SMITHING_TEMPLATE))
+                        .group("biome_tracker")
+                        .save(output, "biome_tracker_craft");
+
+                shapeless(RecipeCategory.TOOLS, ModItems.PORTAL_COMPASS)
+                        .requires(ModItems.BIOME_TRACKER)
+                        .requires(ModItems.EXTENDER)
+                        .unlockedBy(getHasName(ModItems.EXTENDER), has(ModItems.EXTENDER))
+                        .group("portal_compass")
+                        .save(output, "portal_compass_craft");
+
                 Smithing(this, ModItems.ECHO_UPGRADE_SMITHING_TEMPLATE, Items.NETHERITE_INGOT, RecipeCategory.MISC, Items.HEAVY_CORE, ModItems.ECHO_INGOT, output);
 
                 Smithing(this, ModItems.ECHO_UPGRADE_SMITHING_TEMPLATE, Items.NETHERITE_SWORD, RecipeCategory.COMBAT, ModItems.ECHO_INGOT, ModItems.ECHO_SWORD, output);
@@ -515,6 +533,11 @@ public class ModRecipeProvider extends FabricRecipeProvider {
                     Smithing(this, ModItems.ECHO_UPGRADE_SMITHING_TEMPLATE, vanillaShulkerBox(color), RecipeCategory.MISC,
                             ModBlocks.REINFORCED_OBSIDIAN, ModBlocks.REINFORCED_SHULKER_BOXES.get(color).asItem(), output);}
 
+                for (DyeColor color : DyeColor.values()) {
+                    Smithing(this, ModItems.AMETHYST_UPGRADE_SMITHING_TEMPLATE, Blocks.BED.pick(color), RecipeCategory.DECORATIONS,
+                            ModBlocks.DREAM_ECHO_STATUE, ModBlocks.AMETHYST_BEDS.get(color), output);
+                }
+
                 Smithing(this, ModItems.ECHO_UPGRADE_SMITHING_TEMPLATE, Items.SHULKER_BOX, RecipeCategory.MISC,
                         ModBlocks.REINFORCED_OBSIDIAN, ModBlocks.REINFORCED_SHULKER_BOX, output);
 
@@ -676,6 +699,19 @@ public class ModRecipeProvider extends FabricRecipeProvider {
                 hangingSignBuilder(ModBlocks.DREAM_LIGHT_BLUE_WOOD_HANGING_SIGN, Ingredient.of(ModBlocks.DREAM_LIGHT_BLUE_PLANKS))
                         .unlockedBy(getHasName(ModBlocks.DREAM_LIGHT_BLUE_PLANKS), has(ModBlocks.DREAM_LIGHT_BLUE_PLANKS))
                         .group("dream_light_blue_wood_hanging_sign").save(output);
+
+                trimSmithing(ModItems.DREAM_ARMOR_TRIM, ModTrimPatterns.DREAM, ResourceKey.create(Registries.RECIPE,
+                        Identifier.fromNamespaceAndPath(NBPVanillaPlus.MOD_ID, "dream_armor_trim")));
+                copySmithingTemplate(ModItems.DREAM_ARMOR_TRIM, ModBlocks.DREAMED_OBSIDIAN);
+                trimSmithing(ModItems.DROWNED_DREAM_ARMOR_TRIM, ModTrimPatterns.DROWNED_DREAM, ResourceKey.create(Registries.RECIPE,
+                        Identifier.fromNamespaceAndPath(NBPVanillaPlus.MOD_ID, "drowned_dream_armor_trim")));
+                copySmithingTemplate(ModItems.DROWNED_DREAM_ARMOR_TRIM, ModBlocks.DREAMED_OBSIDIAN);
+                trimSmithing(ModItems.CREAKED_ARMOR_TRIM, ModTrimPatterns.CREAKED, ResourceKey.create(Registries.RECIPE,
+                        Identifier.fromNamespaceAndPath(NBPVanillaPlus.MOD_ID, "creaked_armor_trim")));
+                copySmithingTemplate(ModItems.CREAKED_ARMOR_TRIM, Items.PALE_MOSS_BLOCK);
+                trimSmithing(ModItems.SCULKED_ARMOR_TRIM, ModTrimPatterns.SCULKED, ResourceKey.create(Registries.RECIPE,
+                        Identifier.fromNamespaceAndPath(NBPVanillaPlus.MOD_ID, "sculked_armor_trim")));
+                copySmithingTemplate(ModItems.SCULKED_ARMOR_TRIM, Blocks.SCULK);
             }
         };
     }

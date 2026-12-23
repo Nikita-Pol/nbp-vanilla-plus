@@ -10,6 +10,7 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
+import net.nikibropol.nbpvanillaplus.config.ModConfig;
 
 import java.util.List;
 
@@ -19,20 +20,23 @@ public class PaleGrassTint {
     public static void register() {
         BlockColorRegistry.register(List.of(new BlockTintSource() {
             @Override
-            public int colorInWorld(BlockState state, BlockAndTintGetter level, BlockPos pos) {
-                BlockPos ground = pos.below();
-                if (state.hasProperty(BlockStateProperties.DOUBLE_BLOCK_HALF)
-                        && state.getValue(BlockStateProperties.DOUBLE_BLOCK_HALF) == DoubleBlockHalf.UPPER) {
+            public int colorInWorld(BlockState blockState, BlockAndTintGetter level, BlockPos blockPos) {
+                BlockPos ground = blockPos.below();
+                if (blockState.hasProperty(BlockStateProperties.DOUBLE_BLOCK_HALF)
+                        && blockState.getValue(BlockStateProperties.DOUBLE_BLOCK_HALF) == DoubleBlockHalf.UPPER) {
                     ground = ground.below();
                 }
+                ModConfig.PaleGarden config = ModConfig.get().paleGarden;
+                if (!config.customGrassColor)
+                    return BiomeColors.getAverageGrassColor(level, blockPos);
                 if (level.getBlockState(ground).is(Blocks.PALE_MOSS_BLOCK)) {
                     return ARGB.opaque(PALE_GRASS);
                 }
-                return BiomeColors.getAverageGrassColor(level, pos);
+                return BiomeColors.getAverageGrassColor(level, blockPos);
             }
 
             @Override
-            public int color(BlockState state) {
+            public int color(BlockState blockState) {
                 return ARGB.opaque(0x91BD59);
             }
         }), Blocks.SHORT_GRASS, Blocks.TALL_GRASS, Blocks.FERN, Blocks.LARGE_FERN);
