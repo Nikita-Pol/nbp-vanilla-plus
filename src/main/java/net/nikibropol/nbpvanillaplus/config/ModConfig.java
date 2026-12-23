@@ -8,6 +8,10 @@ import me.shedaniel.autoconfig.annotation.ConfigEntry;
 @Config(name = "nbp-vanilla-plus")
 public class ModConfig implements ConfigData {
 
+    @ConfigEntry.Category("general")
+    @ConfigEntry.Gui.EnumHandler(option = ConfigEntry.Gui.EnumHandler.EnumDisplayOption.BUTTON)
+    public PanoramaMode panorama = PanoramaMode.RANDOM;
+
     @ConfigEntry.Category("HUD")
     @ConfigEntry.Gui.TransitiveObject
     public HUD hud = new HUD();
@@ -25,42 +29,6 @@ public class ModConfig implements ConfigData {
         public int compassCoordinatesOffsetY = 81;
         public int lightScannerOffsetY = 93;
         public int biomeTrackerOffsetY = 104;
-    }
-
-    @ConfigEntry.Category("pale_garden")
-    @ConfigEntry.Gui.TransitiveObject
-    public PaleGarden paleGarden = new PaleGarden();
-    public static class PaleGarden {
-        public boolean customGrassColor = true;
-
-        public boolean customPaleGarden = true;
-        @ConfigEntry.Gui.Tooltip
-        @ConfigEntry.BoundedDiscrete(min = 1, max = 16)
-        public int radius = 8;
-        @ConfigEntry.Gui.Tooltip
-        @ConfigEntry.BoundedDiscrete(min = 0, max = 16)
-        public int scanDown = 4;
-        @ConfigEntry.Gui.Tooltip
-        @ConfigEntry.BoundedDiscrete(min = 0, max = 16)
-        public int scanUp = 6;
-        public int blocksForFullEffect = 480;
-        @ConfigEntry.BoundedDiscrete(min = 8, max = 256)
-        public int fogDistance = 48;
-
-        public boolean nightGreyMode = true;
-    }
-
-    @ConfigEntry.Category("music")
-    @ConfigEntry.Gui.TransitiveObject
-    public MusicSettings music = new MusicSettings();
-
-    public static class MusicSettings {
-        public boolean modMusicInVanillaBiomes = true;
-        @ConfigEntry.Gui.Tooltip
-        @ConfigEntry.BoundedDiscrete(min = 1, max = 50)
-        public int modTrackWeight = 2;
-        public boolean paleGardenMusic = true;
-        public boolean stopMusicOnPaleGardenEnter = true;
     }
 
     @ConfigEntry.Category("tweaks")

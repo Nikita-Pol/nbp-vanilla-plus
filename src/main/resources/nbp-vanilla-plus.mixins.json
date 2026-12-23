@@ -24,12 +24,8 @@
   },
   "client": [
     "AbstractClientPlayerMixin",
-    "AtmosphericFogEnvironmentMixin",
-    "FogRendererMixin",
+    "CubeMapTextureMixin",
     "LevelEventHandlerMixin",
-    "PlayerSwingMixin",
-    "SkyRendererMixin",
-    "SoundMixin",
-    "SodiumShaderMixin"
+    "PlayerSwingMixin"
   ]
 }

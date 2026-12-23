@@ -9,6 +9,9 @@ base.archivesName = "nbp-vanilla-plus"
 group = property('mod.group')
 
 repositories {
+	// Better Pale Garden and Enhanced Music: run publishToMavenLocal in their projects
+	mavenLocal { content { includeGroupByRegex "net\\.nikibropol\\..*" } }
+
 	// Add repositories to retrieve artifacts from in here.
 	// You should only use this when depending on other mods because
 	// Loom adds the essential maven repositories to download Minecraft and libraries from automatically.
@@ -27,6 +30,7 @@ repositories {
 fabricApi {
 	configureDataGeneration {
 		client = true
+		modId = "nbp-vanilla-plus" // without it datagen of the required mods runs here too
 	}
 }
 
@@ -45,6 +49,9 @@ dependencies {
 	compileOnly "com.terraformersmc:modmenu:${property('deps.modmenu')}"
 	runtimeOnly "com.terraformersmc:modmenu:${property('deps.modmenu')}"
 	
+	runtimeOnly("net.nikibropol.betterpalegarden:better-pale-garden:${property('deps.better_pale_garden')}") { transitive = false }
+	runtimeOnly("net.nikibropol.nbpenhancedmusic:nbp-enhanced-music:${property('deps.enhanced_music')}") { transitive = false }
+
 	compileOnly "maven.modrinth:sodium:mc26.2-0.9.1-fabric"
 	runtimeOnly "maven.modrinth:sodium:mc26.2-0.9.1-fabric"
 }

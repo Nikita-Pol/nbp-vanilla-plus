@@ -29,7 +29,8 @@ public class ModTags {
 
         public static final TagKey<Block> DREAM_PETALS = createTag("dream_petals");
 
-        public static final TagKey<Block> PALE_FOG_SOURCES = createTag("pale_fog_sources");
+        public static final TagKey<Block> PALE_FOG_SOURCES = TagKey.create(Registries.BLOCK,
+                Identifier.fromNamespaceAndPath("better-pale-garden", "pale_fog_sources"));
 
         public static final TagKey<Block> SPEED_PATHS = createTag("speed_paths");
 

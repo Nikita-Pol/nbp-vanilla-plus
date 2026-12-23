@@ -1,32 +1,88 @@
-# NBP Vanilla Plus
-This is a mod to make Minecraft easier and more QoL, but you'll have to work for it.
+# NikiBroPol Vanilla Plus (nbpvanillaplus)
 
-_Now in development._
+### Mod Features
 
-![All things on version 0.1.0](https://cdn.modrinth.com/data/cached_images/29a3769dcd59d19f27a8444b24609ad11c40d261.jpeg)
+**New Dimension - DREAMSCAPE**
+![[Pasted image 20261223172248.png]]
 
-# Mod features
-This mod includes the ability to craft a pickaxe that, under the effect of Haste II, can instantly mine deepslate (not cobbled)
+No mobs, just structures from old Minecraft and lakes with suspicious blocks.
+You can find various Echo items there, as well as the Extender and Dream Echo Statues
 
-![Smithing craft new pickaxe](https://cdn.modrinth.com/data/cached_images/bdacb50ca16e9b55916fb5d1252056b00b97a5d3.png)
+---
+**Extended Pale Garden**
+Now you can find 2 new structures in the Pale Garden and with a small chance you can meet an Echo Creaking! 
 
-It also adds a few crafting recipes that I felt were missing from vanilla
+Pale Garden Tower:
+![[Pasted image 20261223172634.png|547]]
 
-![Chest craft from logs](https://cdn.modrinth.com/data/cached_images/ae346eaba5618d8457573d5d5f9acb02858f5b37.png)
-![Stick craft from Bamboo Block](https://cdn.modrinth.com/data/cached_images/24bf2cefeb0bfa21ca2914085d654c536a3fb9a2.png)
+Pale Garden House:
+![[Pasted image 20261223172655.png|547]]
 
-There's some extra content thrown in just for variety
+Echo Creaking:
+![[Pasted image 20261223172752.png|478]]
 
-![Invisible craft](https://cdn.modrinth.com/data/cached_images/570812e4b4b6027fbea792ad4a2ac2455f70afde.png)
+---
+**New Structures**
 
-Cobbler - Modify Stone to Cobblestone and Deepslate to Cobbled Deepslate!
-_Not sure how important this is for Minecraft 26.2, but why not?_
+![[Pasted image 20261223172110.png|464]]
+Now you can find some strange structures. Village Houses corrupted by Sculk. 
 
-![Cobbler before](https://cdn.modrinth.com/data/cached_images/424d188888f144cf519f1806e4e1c9b69c63566e.png)
-![Cobbler after](https://cdn.modrinth.com/data/cached_images/3ee3e99bc871cf3a9cfd9d04c37e0b0e26718e66_0.webp)
+---
+**New Items**
 
-### Requirements
+***Echo Equipment***
+![[Pasted image 20261223172002.png|547]]
+Main thing in this mod. Hard to get and more useful. Echo Armor gives effects when worn. Echo Bow can be charged while moving and shoots faster arrows. Echo Arrows home in on hostile mobs. 
 
-[Cloth Config](https://www.curseforge.com/minecraft/mc-mods/cloth-config) is required for configuring the mod.
+***Reinforced Shulkers***
+Has twice as many slots as a regular Shulker Box. Longer to break, and the minimum tool required to mine it is an Iron Pickaxe. Has the same blast resistance as Reinforced Obsidian and doesn’t burn in lava.
 
-Additionally, you can use [ModMenu](https://www.curseforge.com/minecraft/mc-mods/modmenu) to have a config GUI inside your game, however this is optional
+***Amethyst Bed***
+Skip days and rain in the Overworld. Can be used only in the Dreamscape. Smithing Amethyst Template, Bed and Dream Echo Statue to get Amethyst Bed.
+
+***Extender***
+![[Pasted image 20261223170354.png]] 
+Increase the interactive distance. 
+Have 3 tiers:
+- Default (+1 distance) | Can be found in Dreamscape Houses.
+- Amethyst (+2 distance) | Smithing Upgrade using Amethyst Template and Reinforced Obsidian
+- Echo (+4 distance) | Smithing Upgrade using Echo Template and Echo Ingot
+
+***Cobbler***
+![[Pasted image 20261223170148.png]] Turn Stone / Deepslate into Cobblestone / Cobbled Deepslate
+
+---
+**Compass, Clock and Mod Tools HUD**
+
+![[Pasted image 20261223165055.png]]
+
+---
+**Useful Crafts & Tweaks**
+Invisible light craft:
+![[Invisible light craft.png|362]]
+
+And some other crafts.
+
+Improved using Bone Meal on the Moss Blocks:
+- Moss spreads under plants (Grass, flowers);
+- Can use Bone Meal through Moss Carpets;
+- Bone Meal works on Moss with plant above them.
+
+And now Dirt Paths give a small speed boost to players, iron golems and villagers.
+
+---
+**New Trims, Music Discs, Food**
+Trims (Echo Armor & Diamond):
+![[Pasted image 20261223165553.png|444]]
+
+Food:
+![[Pasted image 20261223165647.png]]
+
+Music Discs:
+![[Pasted image 20261223165756.png]]
+
+---
+### **Requirements**
+[Better Pale Garden]() & [NikiBroPol Enhanced Music]() are parts of the mod and are required for running. Also need [Fabric API]().
+[Cloth Config]() is required for configuring the mod.
+Also recommended [ModMenu]() to have a config GUI inside the game.

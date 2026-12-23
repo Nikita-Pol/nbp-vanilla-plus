@@ -1,6 +1,6 @@
 # See https://stonecutter.kikugie.dev/wiki/config/properties#centralized-properties
 mod.id = "nbpvanillaplus"
-mod.name = "NBP Vanilla Plus"
+mod.name = "NikiBroPol Vanilla Plus"
 mod.group = "net.nikibropol.nbpvanillaplus"
 mod.version = "1.0.0"
 
@@ -14,6 +14,8 @@ mod.mc_releases = ["26.2"]
 deps.fabric_api = "0.159.0+26.2"
 deps.cloth_config = "26.2.171"
 deps.modmenu = "20.0.5"
+deps.better_pale_garden = "1.0.0-26.2"
+deps.enhanced_music = "0.0.1-26.2"
 
 ["26.3"]
 mod.mc_compat = "~26.3"
