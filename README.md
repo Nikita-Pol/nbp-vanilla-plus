@@ -3,6 +3,9 @@
 This is a mod to make Minecraft easier and more QoL, but you'll have to work for it. 
 It reflects what I’d like to see in vanilla Minecraft.
 
+> **Note:** I make this mod primarily for myself, so I only port it to the Minecraft versions I play on.
+> I don't plan to support older versions. Minecraft 26.3 is skipped.
+
 ### Mod Features
 
 **New Dimension - DREAMSCAPE**
@@ -40,7 +43,7 @@ Main thing in this mod. Hard to get and more useful. Echo Armor gives effects wh
 
 ***Reinforced Shulkers***
 
-Has twice as many slots as a regular Shulker Box. Longer to break, and the minimum tool required to mine it is an Iron Pickaxe. Has the same blast resistance as Reinforced Obsidian and doesn’t burn in lava.
+Has twice as many slots as a regular Shulker Box. Takes longer to break and requires at least an Iron Pickaxe. Has the same blast resistance as Reinforced Obsidian and doesn’t burn in lava.
 
 ***Amethyst Bed***
 
@@ -72,6 +75,11 @@ _Not sure how important this is after Minecraft 26.2, but why not?_
 **Compass, Clock and Mod Tools HUD**
 ![HUD above hotbar](https://cdn.modrinth.com/data/cached_images/f237cac98536b7b24fdbd0b8246b8c3ab5623520.png)
 
+Shows useful info above the hotbar while you hold the item (or keep it in your inventory, see the config):
+- Compass: your coordinates;
+- Clock: the current day;
+- Biome Tracker: the biome you are in;
+- Light Scanner: the block light level at your position (works from the inventory by default, right click to toggle).
 
 ---
 **Useful Crafts & Tweaks**
@@ -80,10 +88,10 @@ Invisible light craft:
 
 And some other crafts.
 
-Improved using Bone Meal on the Moss Blocks:
+Improved Bone Meal use on Moss Blocks:
 - Moss spreads under plants (Grass, flowers);
 - Can use Bone Meal through Moss Carpets;
-- Bone Meal works on Moss with plant above them.
+- Bone Meal works on Moss with plants above it.
 
 And now Dirt Paths give a small speed boost to players, iron golems and villagers.
 
@@ -102,9 +110,7 @@ Music Discs:
 ### **Requirements**
 [Better Pale Garden](https://github.com/Nikita-Pol/better-pale-garden) & [NikiBroPol Enhanced Music](https://github.com/Nikita-Pol/nbp-enhanced-music) are parts of the mod and are required for running.
 
-Also need [Fabric API](https://modrinth.com/mod/fabric-api).
+Also required: [Fabric API](https://modrinth.com/mod/fabric-api) and [Cloth Config](https://modrinth.com/mod/cloth-config).
 
-[Cloth Config](https://modrinth.com/mod/cloth-config) is required for configuring the mod.
-
-Also recommended [ModMenu](https://modrinth.com/mod/modmenu) to have a config GUI inside the game.
+[Mod Menu](https://modrinth.com/mod/modmenu) is recommended to change the settings inside the game.
 
