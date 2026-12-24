@@ -9,9 +9,11 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.chunk.ChunkGenerator;
 import net.minecraft.world.level.levelgen.feature.VegetationPatchFeature;
-import net.minecraft.world.level.levelgen.feature.configurations.VegetationPatchConfiguration;
+import net.minecraft.world.level.levelgen.placement.CaveSurface;
 import net.nikibropol.nbpvanillaplus.block.state.MossBonemeal;
+import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
@@ -20,6 +22,8 @@ import java.util.function.Predicate;
 
 @Mixin(VegetationPatchFeature.class)
 public class VegetationPatchFeatureMixin {
+
+    @Shadow @Final protected CaveSurface surface;
 
     // Surface search
     @WrapOperation(method = "placeGroundPatch", at = @At(value = "INVOKE",
@@ -42,13 +46,12 @@ public class VegetationPatchFeatureMixin {
 
     // replace to moss and check can plant live on the moss
     @WrapOperation(method = "placeGroundPatch", at = @At(value = "INVOKE",
-            target = "Lnet/minecraft/world/level/levelgen/feature/VegetationPatchFeature;placeGround(Lnet/minecraft/world/level/WorldGenLevel;Lnet/minecraft/world/level/levelgen/feature/configurations/VegetationPatchConfiguration;Ljava/util/function/Predicate;Lnet/minecraft/util/RandomSource;Lnet/minecraft/core/BlockPos$MutableBlockPos;I)Z"))
-    private boolean nbp$checkPlantAbove(VegetationPatchFeature instance, WorldGenLevel level,
-                                        VegetationPatchConfiguration config, Predicate<BlockState> replaceable,
+            target = "Lnet/minecraft/world/level/levelgen/feature/VegetationPatchFeature;placeGround(Lnet/minecraft/world/level/WorldGenLevel;Ljava/util/function/Predicate;Lnet/minecraft/util/RandomSource;Lnet/minecraft/core/BlockPos$MutableBlockPos;I)Z"))
+    private boolean nbp$checkPlantAbove(VegetationPatchFeature instance, WorldGenLevel level, Predicate<BlockState> replaceable,
                                         RandomSource random, BlockPos.MutableBlockPos belowPos, int depth,
                                         Operation<Boolean> original) {
-        BlockPos plantPos = belowPos.immutable().relative(config.surface().getDirection().getOpposite());
-        boolean placed = original.call(instance, level, config, replaceable, random, belowPos, depth);
+        BlockPos plantPos = belowPos.immutable().relative(this.surface.getDirection().getOpposite());
+        boolean placed = original.call(instance, level, replaceable, random, belowPos, depth);
         if (placed && MossBonemeal.isActive()) {
             BlockState plant = level.getBlockState(plantPos);
             if (!plant.isAir() && !plant.canSurvive(level, plantPos)) {
@@ -60,10 +63,10 @@ public class VegetationPatchFeatureMixin {
 
     // don't replace existing plants
     @Inject(method = "placeVegetation", at = @At("HEAD"), cancellable = true)
-    private void nbp$keepExistingPlant(WorldGenLevel level, VegetationPatchConfiguration config,
+    private void nbp$keepExistingPlant(WorldGenLevel level,
                                        ChunkGenerator generator, RandomSource random, BlockPos vegetationPos,
                                        CallbackInfoReturnable<Boolean> cir) {
-        BlockPos plantPos = vegetationPos.relative(config.surface().getDirection().getOpposite());
+        BlockPos plantPos = vegetationPos.relative(this.surface.getDirection().getOpposite());
         if (MossBonemeal.isActive() && !level.isEmptyBlock(plantPos)) {
             cir.setReturnValue(false);
         }

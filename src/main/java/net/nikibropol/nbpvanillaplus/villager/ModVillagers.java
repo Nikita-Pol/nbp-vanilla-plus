@@ -2,7 +2,7 @@ package net.nikibropol.nbpvanillaplus.villager;
 
 import com.google.common.collect.ImmutableSet;
 import it.unimi.dsi.fastutil.ints.Int2ObjectMap;
-import net.fabricmc.fabric.api.object.builder.v1.world.poi.PoiHelper;
+import net.minecraft.core.Holder;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
@@ -12,19 +12,22 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.entity.ai.village.poi.PoiType;
+import net.minecraft.world.entity.ai.village.poi.PoiTypes;
 import net.minecraft.world.entity.npc.villager.VillagerProfession;
 import net.minecraft.world.item.trading.TradeSet;
 import net.nikibropol.nbpvanillaplus.NBPVanillaPlus;
 import net.nikibropol.nbpvanillaplus.block.ModBlocks;
 import net.nikibropol.nbpvanillaplus.datagen.villager.ModTradeSets;
 
+import java.util.Set;
+
 public class ModVillagers {
 
     public static final ResourceKey<PoiType> DREAM_POI_KEY = ResourceKey.create(Registries.POINT_OF_INTEREST_TYPE,
             Identifier.fromNamespaceAndPath(NBPVanillaPlus.MOD_ID, "dream_poi"));
 
-    public static final PoiType DREAM_POI = PoiHelper.register(Identifier.fromNamespaceAndPath(NBPVanillaPlus.MOD_ID, "dream_poi"),
-            1, 1, ModBlocks.DREAM_ECHO_STATUE);
+    public static final Holder<PoiType> DREAM_POI = PoiTypes.register(DREAM_POI_KEY,
+            Set.copyOf(ModBlocks.DREAM_ECHO_STATUE.getStateDefinition().getPossibleStates()), 1, 1);
 
     public static final VillagerProfession DREAMER = registerVillagerProfession("dreamer", "Dreamer", DREAM_POI_KEY,
             SoundEvents.AMETHYST_BLOCK_RESONATE, Int2ObjectMap.ofEntries(

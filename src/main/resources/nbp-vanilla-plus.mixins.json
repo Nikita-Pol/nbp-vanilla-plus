@@ -24,7 +24,7 @@
   },
   "client": [
     "AbstractClientPlayerMixin",
-    "CubeMapTextureMixin",
+    "CubemapTextureProviderMixin",
     "LevelEventHandlerMixin",
     "PlayerSwingMixin"
   ]

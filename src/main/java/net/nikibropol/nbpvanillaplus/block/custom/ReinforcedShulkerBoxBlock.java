@@ -1,6 +1,5 @@
 package net.nikibropol.nbpvanillaplus.block.custom;
 
-import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.resources.Identifier;
@@ -39,11 +38,6 @@ public class ReinforcedShulkerBoxBlock extends BaseEntityBlock {
 
     public static final EnumProperty<Direction> FACING = DirectionalBlock.FACING;
     public static final Map<Direction, VoxelShape> SHAPES_OPEN_SUPPORT = Shapes.rotateAll(Block.boxZ(16.0, 0.0, 1.0));
-    private static final MapCodec<ReinforcedShulkerBoxBlock> CODEC =
-            com.mojang.serialization.codecs.RecordCodecBuilder.mapCodec(instance -> instance.group(
-                    DyeColor.CODEC.optionalFieldOf("color").forGetter(b -> java.util.Optional.ofNullable(b.color)),
-                    propertiesCodec()
-            ).apply(instance, (color, properties) -> new ReinforcedShulkerBoxBlock(color.orElse(null), properties)));
 
     private final @Nullable DyeColor color;
     public static final Identifier CONTENTS = Identifier.withDefaultNamespace("contents");
@@ -56,11 +50,6 @@ public class ReinforcedShulkerBoxBlock extends BaseEntityBlock {
 
     public @Nullable DyeColor getColor() {
         return color;
-    }
-
-    @Override
-    public MapCodec<ReinforcedShulkerBoxBlock> codec() {
-        return CODEC;
     }
 
     @Override

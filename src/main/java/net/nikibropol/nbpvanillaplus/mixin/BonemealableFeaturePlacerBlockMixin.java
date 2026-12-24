@@ -7,6 +7,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.LevelReader;
+import net.minecraft.world.level.block.BonemealSource;
 import net.minecraft.world.level.block.BonemealableFeaturePlacerBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.nikibropol.nbpvanillaplus.block.state.MossBonemeal;
@@ -19,13 +20,13 @@ public class BonemealableFeaturePlacerBlockMixin {
     // VegetationPatchFeatureMixin works only when bonemeal call run
     @WrapMethod(method = "performBonemeal")
     private void nbp$markMossBonemeal(ServerLevel level, RandomSource random, BlockPos pos, BlockState state,
-                                      Operation<Void> original) {
+                                      BonemealSource source, Operation<Void> original) {
         if (!ModConfig.get().tweaks.bonemealMossUnderPlants) {
-            original.call(level, random, pos, state); // vanilla
+            original.call(level, random, pos, state, source); // vanilla
             return;
         }
         ScopedValue.where(MossBonemeal.ACTIVE, true)
-                .run(() -> original.call(level, random, pos, state));
+                .run(() -> original.call(level, random, pos, state, source));
     }
     // Work Bonemeal on the moss with a plant above
     @ModifyReturnValue(method = "isValidBonemealTarget", at = @At("RETURN"))

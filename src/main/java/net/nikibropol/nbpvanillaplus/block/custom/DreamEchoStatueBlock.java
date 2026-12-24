@@ -1,6 +1,5 @@
 package net.nikibropol.nbpvanillaplus.block.custom;
 
-import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.level.BlockGetter;
@@ -21,7 +20,6 @@ import java.util.Map;
 public class DreamEchoStatueBlock extends FaceAttachedHorizontalDirectionalBlock {
     public static final VoxelShape SHAPE = Block.box(3,0,3,13,16,13);
     private final Map<BlockState, VoxelShape> shapes = new HashMap<>();
-    public static final MapCodec<DreamEchoStatueBlock> CODEC = simpleCodec(DreamEchoStatueBlock::new);
     public DreamEchoStatueBlock(Properties properties) {
         super(properties);
         this.registerDefaultState(this.stateDefinition.any().setValue(FACING, Direction.NORTH).setValue(FACE, AttachFace.WALL));
@@ -31,11 +29,6 @@ public class DreamEchoStatueBlock extends FaceAttachedHorizontalDirectionalBlock
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
         builder.add(FACING, FACE);
-    }
-
-    @Override
-    protected MapCodec<? extends FaceAttachedHorizontalDirectionalBlock> codec() {
-        return CODEC;
     }
 
     private static VoxelShape calculateShape(BlockState state) {

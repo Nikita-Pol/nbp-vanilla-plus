@@ -30,7 +30,7 @@ public class ReinforcedShulkerBoxMenu extends AbstractContainerMenu {
 
         for (int row = 0; row < TE_ROWS; row++) {
             for (int col = 0; col < TE_COLUMNS; col++) {
-                addSlot(new Slot(inventory, col + row * TE_COLUMNS, 8 + col * 18, 18 + row * 18) {
+                addSlot(new Slot(inventory, col + row * TE_COLUMNS, 8 + col * 18, 18 + row * 18, Slot.Section.CONTAINER) {
                     @Override
                     public boolean mayPlace(ItemStack stack) {
                         return inventory.canPlaceItem(getContainerSlot(), stack);
@@ -39,8 +39,7 @@ public class ReinforcedShulkerBoxMenu extends AbstractContainerMenu {
             }
         }
 
-        addPlayerInventory(inv);
-        addPlayerHotbar(inv);
+        addStandardInventorySlots(inv, 8, 18 + TE_ROWS * 18 + 14);
     }
 
     @Override
@@ -80,19 +79,4 @@ public class ReinforcedShulkerBoxMenu extends AbstractContainerMenu {
         this.inventory.stopOpen(player);
     }
 
-    private void addPlayerInventory(Inventory playerInventory) {
-        int yOffset = 18 + TE_ROWS * 18 + 14;
-        for (int i = 0; i < 3; ++i) {
-            for (int l = 0; l < 9; ++l) {
-                this.addSlot(new Slot(playerInventory, l + i * 9 + 9, 8 + l * 18, yOffset + i * 18));
-            }
-        }
-    }
-
-    private void addPlayerHotbar(Inventory playerInventory) {
-        int y = 18 + TE_ROWS * 18 + 14 + 3 * 18 + 4;
-        for (int i = 0; i < 9; ++i) {
-            this.addSlot(new Slot(playerInventory, i, 8 + i * 18, y));
-        }
-    }
 }

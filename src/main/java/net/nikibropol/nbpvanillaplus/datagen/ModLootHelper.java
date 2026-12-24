@@ -5,11 +5,10 @@ import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.storage.loot.LootPool;
 import net.minecraft.world.level.storage.loot.entries.LootItem;
-import net.minecraft.world.level.storage.loot.entries.LootPoolSingletonContainer;
+import net.minecraft.world.level.storage.loot.entries.UniformContainerBase;
 import net.minecraft.world.level.storage.loot.functions.SetItemCountFunction;
 import net.minecraft.world.level.storage.loot.predicates.LootItemRandomChanceCondition;
-import net.minecraft.world.level.storage.loot.providers.number.ConstantValue;
-import net.minecraft.world.level.storage.loot.providers.number.UniformGenerator;
+import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProviders;
 import net.nikibropol.nbpvanillaplus.block.ModBlocks;
 import net.nikibropol.nbpvanillaplus.item.ModItems;
 
@@ -33,16 +32,16 @@ public class ModLootHelper {
                     ModBlocks.DREAM_LIGHT_BLUE_PLANKS, ModBlocks.DREAM_LIGHT_BLUE_SAPLING, Blocks.WOOL.lightBlue(),
                     ModItems.DISC_FRAGMENT_LIGHT_BLUE_DREAMS, Items.DYE.lightBlue(), Items.DYED_CANDLE.lightBlue()));
 
-    public static LootPoolSingletonContainer.Builder<?> entry(ItemLike item, int weight, int min, int max) {
+    public static UniformContainerBase.Builder<?> entry(ItemLike item, int weight, int min, int max) {
         var entr = LootItem.lootTableItem(item).setWeight(weight);
-        if (max > 1) entr = entr.apply(SetItemCountFunction.setCount(UniformGenerator.between(min, max)));
+        if (max > 1) entr = entr.apply(SetItemCountFunction.setCount(ContextIntProviders.between(min, max)));
         return entr;
     }
 
     public static LootPool.Builder rare(ItemLike item, float chance, int min, int max) {
         var entr = LootItem.lootTableItem(item);
-        if (max > 1) entr = entr.apply(SetItemCountFunction.setCount(UniformGenerator.between(min, max)));
-        return LootPool.lootPool().setRolls(ConstantValue.exactly(1))
+        if (max > 1) entr = entr.apply(SetItemCountFunction.setCount(ContextIntProviders.between(min, max)));
+        return LootPool.lootPool().setRolls(ContextIntProviders.exactly(1))
                 .when(LootItemRandomChanceCondition.randomChance(chance))
                 .add(entr);
     }

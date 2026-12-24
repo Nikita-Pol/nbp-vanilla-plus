@@ -1,7 +1,8 @@
 package net.nikibropol.nbpvanillaplus.client;
 
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.texture.CubeMapTexture;
+import net.minecraft.client.renderer.texture.CubemapTextureProvider;
+import net.minecraft.client.renderer.texture.TextureManager;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.packs.resources.ResourceManager;
 import net.nikibropol.nbpvanillaplus.NBPVanillaPlus;
@@ -40,6 +41,8 @@ public class ModPanorama {
     }
 
     public static void reload() {
-        Minecraft.getInstance().getTextureManager().registerAndLoad(VANILLA, new CubeMapTexture(VANILLA));
+        TextureManager textures = Minecraft.getInstance().getTextureManager();
+        textures.registerProvider(VANILLA, new CubemapTextureProvider());
+        textures.getTexture(VANILLA); // load now, loading during rendering crashes the game
     }
 }

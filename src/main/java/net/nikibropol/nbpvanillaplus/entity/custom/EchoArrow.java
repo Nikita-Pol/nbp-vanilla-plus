@@ -1,7 +1,6 @@
 package net.nikibropol.nbpvanillaplus.entity.custom;
 
 import net.minecraft.core.particles.ParticleTypes;
-import net.minecraft.util.Mth;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
@@ -50,7 +49,7 @@ public class EchoArrow extends AbstractArrow {
         Vec3 currentDir = current.normalize();
         Vec3 desiredDir = target.getEyePosition().subtract(this.position()).normalize();
 
-        double dot = Mth.clamp(currentDir.dot(desiredDir), -1.0, 1.0);
+        double dot = Math.clamp(currentDir.dot(desiredDir), -1.0, 1.0);
         double angleBetween = Math.acos(dot);
 
         if (angleBetween < 1.0E-4) {

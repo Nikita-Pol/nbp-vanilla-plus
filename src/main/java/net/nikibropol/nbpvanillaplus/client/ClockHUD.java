@@ -2,7 +2,6 @@ package net.nikibropol.nbpvanillaplus.client;
 
 import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.VanillaHudElements;
-import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.resources.Identifier;
@@ -19,7 +18,7 @@ public class ClockHUD {
         );
     }
 
-    private static void render(GuiGraphicsExtractor graphics, DeltaTracker tickCounter) {
+    private static void render(GuiGraphicsExtractor graphics) {
 
         Minecraft mc = Minecraft.getInstance();
         if (mc.player == null || mc.gui.hud.isHidden()) return;

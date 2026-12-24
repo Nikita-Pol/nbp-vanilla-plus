@@ -36,6 +36,8 @@ public class ModItemTagsProvider extends FabricTagsProvider.ItemTagsProvider {
         tag(ItemTags.LEG_ARMOR).add(ModItems.getRK(ModItems.ECHO_LEGGINGS));
         tag(ItemTags.FOOT_ARMOR).add(ModItems.getRK(ModItems.ECHO_BOOTS));
 
+        tag(ModTags.Items.ECHO_REPAIR).add(ModItems.getRK(ModItems.ECHO_INGOT));
+
         tag(ItemTags.ARMOR_ENCHANTABLE)
                 .add(ModItems.getRK(ModItems.ECHO_HORSE_ARMOR))
                 .add(ModItems.getRK(ModItems.ECHO_NAUTILUS_ARMOR));
@@ -46,25 +48,25 @@ public class ModItemTagsProvider extends FabricTagsProvider.ItemTagsProvider {
                 .add(ModItems.getRK(ModBlocks.DREAM_GREEN_LOG.asItem()))
                 .add(ModItems.getRK(ModBlocks.DREAM_GREEN_WOOD.asItem()))
                 .add(ModItems.getRK(ModBlocks.STRIPPED_DREAM_GREEN_LOG.asItem()))
-                .add(ModItems.getRK(ModBlocks.STRIPPED_DREAM_GREEN_LOG.asItem()));
+                .add(ModItems.getRK(ModBlocks.STRIPPED_DREAM_GREEN_WOOD.asItem()));
 
         tag(ModTags.Items.DREAM_PURPLE_LOGS)
                 .add(ModItems.getRK(ModBlocks.DREAM_PURPLE_LOG.asItem()))
                 .add(ModItems.getRK(ModBlocks.DREAM_PURPLE_WOOD.asItem()))
                 .add(ModItems.getRK(ModBlocks.STRIPPED_DREAM_PURPLE_LOG.asItem()))
-                .add(ModItems.getRK(ModBlocks.STRIPPED_DREAM_PURPLE_LOG.asItem()));
+                .add(ModItems.getRK(ModBlocks.STRIPPED_DREAM_PURPLE_WOOD.asItem()));
 
         tag(ModTags.Items.DREAM_BLUE_LOGS)
                 .add(ModItems.getRK(ModBlocks.DREAM_BLUE_LOG.asItem()))
                 .add(ModItems.getRK(ModBlocks.DREAM_BLUE_WOOD.asItem()))
                 .add(ModItems.getRK(ModBlocks.STRIPPED_DREAM_BLUE_LOG.asItem()))
-                .add(ModItems.getRK(ModBlocks.STRIPPED_DREAM_BLUE_LOG.asItem()));
+                .add(ModItems.getRK(ModBlocks.STRIPPED_DREAM_BLUE_WOOD.asItem()));
 
         tag(ModTags.Items.DREAM_LIGHT_BLUE_LOGS)
                 .add(ModItems.getRK(ModBlocks.DREAM_LIGHT_BLUE_LOG.asItem()))
                 .add(ModItems.getRK(ModBlocks.DREAM_LIGHT_BLUE_WOOD.asItem()))
                 .add(ModItems.getRK(ModBlocks.STRIPPED_DREAM_LIGHT_BLUE_LOG.asItem()))
-                .add(ModItems.getRK(ModBlocks.STRIPPED_DREAM_LIGHT_BLUE_LOG.asItem()));
+                .add(ModItems.getRK(ModBlocks.STRIPPED_DREAM_LIGHT_BLUE_WOOD.asItem()));
 
         tag(ItemTags.LOGS_THAT_BURN)
                 .addTag(ModTags.Items.DREAM_LOGS);

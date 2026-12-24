@@ -46,25 +46,25 @@ public class ModBlockTagsProvider extends FabricTagsProvider.BlockTagsProvider {
                 .add(ModBlocks.getRK(ModBlocks.DREAM_GREEN_LOG))
                 .add(ModBlocks.getRK(ModBlocks.DREAM_GREEN_WOOD))
                 .add(ModBlocks.getRK(ModBlocks.STRIPPED_DREAM_GREEN_LOG))
-                .add(ModBlocks.getRK(ModBlocks.STRIPPED_DREAM_GREEN_LOG));
+                .add(ModBlocks.getRK(ModBlocks.STRIPPED_DREAM_GREEN_WOOD));
 
         tag(ModTags.Blocks.DREAM_PURPLE_LOGS)
                 .add(ModBlocks.getRK(ModBlocks.DREAM_GREEN_LOG))
                 .add(ModBlocks.getRK(ModBlocks.DREAM_PURPLE_WOOD))
                 .add(ModBlocks.getRK(ModBlocks.STRIPPED_DREAM_PURPLE_LOG))
-                .add(ModBlocks.getRK(ModBlocks.STRIPPED_DREAM_PURPLE_LOG));
+                .add(ModBlocks.getRK(ModBlocks.STRIPPED_DREAM_PURPLE_WOOD));
 
         tag(ModTags.Blocks.DREAM_BLUE_LOGS)
                 .add(ModBlocks.getRK(ModBlocks.DREAM_BLUE_LOG))
                 .add(ModBlocks.getRK(ModBlocks.DREAM_BLUE_WOOD))
                 .add(ModBlocks.getRK(ModBlocks.STRIPPED_DREAM_BLUE_LOG))
-                .add(ModBlocks.getRK(ModBlocks.STRIPPED_DREAM_BLUE_LOG));
+                .add(ModBlocks.getRK(ModBlocks.STRIPPED_DREAM_BLUE_WOOD));
 
         tag(ModTags.Blocks.DREAM_LIGHT_BLUE_LOGS)
                 .add(ModBlocks.getRK(ModBlocks.DREAM_LIGHT_BLUE_LOG))
                 .add(ModBlocks.getRK(ModBlocks.DREAM_LIGHT_BLUE_WOOD))
                 .add(ModBlocks.getRK(ModBlocks.STRIPPED_DREAM_LIGHT_BLUE_LOG))
-                .add(ModBlocks.getRK(ModBlocks.STRIPPED_DREAM_LIGHT_BLUE_LOG));
+                .add(ModBlocks.getRK(ModBlocks.STRIPPED_DREAM_LIGHT_BLUE_WOOD));
 
         tag(BlockTags.LOGS)
                 .addTag(ModTags.Blocks.DREAM_LOGS);

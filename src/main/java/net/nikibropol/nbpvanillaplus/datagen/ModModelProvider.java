@@ -15,10 +15,11 @@ import net.minecraft.util.random.WeightedList;
 import net.minecraft.world.item.DyeColor;
 import net.nikibropol.nbpvanillaplus.block.ModBlocks;
 import net.nikibropol.nbpvanillaplus.block.custom.*;
-import net.nikibropol.nbpvanillaplus.item.ModArmorMaterials;
 import net.nikibropol.nbpvanillaplus.item.ModItems;
 
 import static net.nikibropol.nbpvanillaplus.datagen.ModItemModelGenerators.*;
+
+import java.util.Map;
 
 public class ModModelProvider extends FabricModelProvider {
 
@@ -196,14 +197,14 @@ public class ModModelProvider extends FabricModelProvider {
         itemModelGenerators.generateFlatItem(ModItems.ECHO_UPGRADE_SMITHING_TEMPLATE, ModelTemplates.FLAT_ITEM);
         itemModelGenerators.generateFlatItem(ModItems.AMETHYST_UPGRADE_SMITHING_TEMPLATE, ModelTemplates.FLAT_ITEM);
 
-        itemModelGenerators.generateTrimmableItem(ModItems.ECHO_HELMET, ModArmorMaterials.ECHO_KEY,
-                ItemModelGenerators.TRIM_PREFIX_HELMET, false);
-        itemModelGenerators.generateTrimmableItem(ModItems.ECHO_CHESTPLATE, ModArmorMaterials.ECHO_KEY,
-                ItemModelGenerators.TRIM_PREFIX_CHESTPLATE, false);
-        itemModelGenerators.generateTrimmableItem(ModItems.ECHO_LEGGINGS, ModArmorMaterials.ECHO_KEY,
-                ItemModelGenerators.TRIM_PREFIX_LEGGINGS, false);
-        itemModelGenerators.generateTrimmableItem(ModItems.ECHO_BOOTS, ModArmorMaterials.ECHO_KEY,
-                ItemModelGenerators.TRIM_PREFIX_BOOTS, false);
+        itemModelGenerators.generateTrimmableItem(ModItems.ECHO_HELMET,
+                ItemModelGenerators.TRIM_PREFIX_HELMET, false, Map.of());
+        itemModelGenerators.generateTrimmableItem(ModItems.ECHO_CHESTPLATE,
+                ItemModelGenerators.TRIM_PREFIX_CHESTPLATE, false, Map.of());
+        itemModelGenerators.generateTrimmableItem(ModItems.ECHO_LEGGINGS,
+                ItemModelGenerators.TRIM_PREFIX_LEGGINGS, false, Map.of());
+        itemModelGenerators.generateTrimmableItem(ModItems.ECHO_BOOTS,
+                ItemModelGenerators.TRIM_PREFIX_BOOTS, false, Map.of());
 
         itemModelGenerators.generateFlatItem(ModItems.ECHO_HORSE_ARMOR, ModelTemplates.FLAT_ITEM);
         itemModelGenerators.generateFlatItem(ModItems.ECHO_NAUTILUS_ARMOR, ModelTemplates.FLAT_ITEM);

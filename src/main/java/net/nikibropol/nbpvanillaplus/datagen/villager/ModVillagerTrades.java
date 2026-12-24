@@ -12,8 +12,6 @@ import net.nikibropol.nbpvanillaplus.NBPVanillaPlus;
 import net.nikibropol.nbpvanillaplus.block.ModBlocks;
 import net.nikibropol.nbpvanillaplus.item.ModItems;
 
-import java.util.List;
-import java.util.Optional;
 
 public class ModVillagerTrades {
 
@@ -49,122 +47,99 @@ public class ModVillagerTrades {
     public static void bootstrap(BootstrapContext<VillagerTrade> context){
 
 
-        context.register(FARMER_5_EMERALD_BLOCK_FLOWTAREM,new VillagerTrade(
+        context.register(FARMER_5_EMERALD_BLOCK_FLOWTAREM,VillagerTrade.builder(
                 new TradeCost(Items.EMERALD_BLOCK, 4),
                 new ItemStackTemplate(ModItems.FLOWTAREM),
-                12, 35, 0.05f,
-                Optional.empty(), List.of()));
-        context.register(FARMER_4_BUNCH_OF_CHORUS_FRUITS_EMERALD,new VillagerTrade(
+                12, 35, 0.05f).build());
+        context.register(FARMER_4_BUNCH_OF_CHORUS_FRUITS_EMERALD,VillagerTrade.builder(
                 new TradeCost(ModItems.BUNCH_OF_CHORUS_FRUIT, 3),
                 new ItemStackTemplate(Items.EMERALD),
-                16, 20, 0.05f,
-                Optional.empty(), List.of()));
-        context.register(FARMER_4_BUNCH_OF_GLOW_BERRIES_EMERALD,new VillagerTrade(
+                16, 20, 0.05f).build());
+        context.register(FARMER_4_BUNCH_OF_GLOW_BERRIES_EMERALD,VillagerTrade.builder(
                 new TradeCost(ModItems.BUNCH_OF_GLOW_BERRIES, 3),
                 new ItemStackTemplate(Items.EMERALD),
-                16, 20, 0.05f,
-                Optional.empty(), List.of()));
-        context.register(FARMER_4_BUNCH_OF_SWEET_BERRIES_EMERALD,new VillagerTrade(
+                16, 20, 0.05f).build());
+        context.register(FARMER_4_BUNCH_OF_SWEET_BERRIES_EMERALD,VillagerTrade.builder(
                 new TradeCost(ModItems.BUNCH_OF_SWEET_BERRIES, 3),
                 new ItemStackTemplate(Items.EMERALD),
-                16, 20, 0.05f,
-                Optional.empty(), List.of()));
-        context.register(MASON_1_EMERALD_COBBLER,new VillagerTrade(
+                16, 20, 0.05f).build());
+        context.register(MASON_1_EMERALD_COBBLER,VillagerTrade.builder(
                 new TradeCost(Items.EMERALD, 5),
                 new ItemStackTemplate(ModItems.COBBLER),
-                12, 5, 0.05f,
-                Optional.empty(), List.of()));
-        context.register(WANDERING_TRADER_DIAMOND_BLOCK_FLOWTAREM_SEEDS,new VillagerTrade(
+                12, 5, 0.05f).build());
+        context.register(WANDERING_TRADER_DIAMOND_BLOCK_FLOWTAREM_SEEDS,VillagerTrade.builder(
                 new TradeCost(Items.DIAMOND_BLOCK, 2),
                 new ItemStackTemplate(ModItems.FLOWTAREM_SEEDS),
-                4, 25, 0.01f,
-                Optional.empty(), List.of()));
-        context.register(WANDERING_TRADER_DIAMOND_STRANGE_BEETROOT,new VillagerTrade(
+                4, 25, 0.01f).build());
+        context.register(WANDERING_TRADER_DIAMOND_STRANGE_BEETROOT,VillagerTrade.builder(
                 new TradeCost(Items.DIAMOND, 4),
                 new ItemStackTemplate(ModItems.STRANGE_BEETROOT),
-                4, 10, 0.01f,
-                Optional.empty(), List.of()));
+                4, 10, 0.01f).build());
 
-        context.register(DREAMER_1_EMERALD_BLOCK_ECHO_FRAGMENT,new VillagerTrade(
+        context.register(DREAMER_1_EMERALD_BLOCK_ECHO_FRAGMENT,VillagerTrade.builder(
                 new TradeCost(Items.EMERALD_BLOCK, 21),
                 new ItemStackTemplate(ModItems.ECHO_FRAGMENT),
-                16, 2, 0.05f,
-                Optional.empty(), List.of()));
-        context.register(DREAMER_1_EMERALD_DREAM_SEEDS,new VillagerTrade(
+                16, 2, 0.05f).build());
+        context.register(DREAMER_1_EMERALD_DREAM_SEEDS,VillagerTrade.builder(
                 new TradeCost(Items.EMERALD, 7),
                 new ItemStackTemplate(ModItems.DREAM_SEEDS),
-                12, 1, 0.05f,
-                Optional.empty(), List.of()));
-        context.register(DREAMER_2_DIAMOND_ECHO_FRAGMENT,new VillagerTrade(
+                12, 1, 0.05f).build());
+        context.register(DREAMER_2_DIAMOND_ECHO_FRAGMENT,VillagerTrade.builder(
                 new TradeCost(Items.DIAMOND, 6),
                 new ItemStackTemplate(ModItems.ECHO_FRAGMENT),
-                12, 4, 0.05f,
-                Optional.empty(), List.of()));
-        context.register(DREAMER_2_ECHO_FRAGMENT_ECHO_ARROW,new VillagerTrade(
+                12, 4, 0.05f).build());
+        context.register(DREAMER_2_ECHO_FRAGMENT_ECHO_ARROW,VillagerTrade.builder(
                 new TradeCost(ModItems.ECHO_FRAGMENT, 1),
                 new ItemStackTemplate(ModItems.ECHO_ARROW),
-                12, 3, 0.05f,
-                Optional.empty(), List.of()));
-        context.register(DREAMER_3_GREEN_DREAM_PETALS_EMERALD,new VillagerTrade(
+                12, 3, 0.05f).build());
+        context.register(DREAMER_3_GREEN_DREAM_PETALS_EMERALD,VillagerTrade.builder(
                 new TradeCost(ModBlocks.DREAM_PETALS_GREEN, 22),
                 new ItemStackTemplate(Items.EMERALD),
-                16, 10, 0.05f,
-                Optional.empty(), List.of()));
-        context.register(DREAMER_3_BLUE_DREAM_PETALS_EMERALD,new VillagerTrade(
+                16, 10, 0.05f).build());
+        context.register(DREAMER_3_BLUE_DREAM_PETALS_EMERALD,VillagerTrade.builder(
                 new TradeCost(ModBlocks.DREAM_PETALS_BLUE, 22),
                 new ItemStackTemplate(Items.EMERALD),
-                16, 10, 0.05f,
-                Optional.empty(), List.of()));
-        context.register(DREAMER_3_PURPLE_DREAM_PETALS_EMERALD,new VillagerTrade(
+                16, 10, 0.05f).build());
+        context.register(DREAMER_3_PURPLE_DREAM_PETALS_EMERALD,VillagerTrade.builder(
                 new TradeCost(ModBlocks.DREAM_PETALS_PURPLE, 22),
                 new ItemStackTemplate(Items.EMERALD),
-                16, 10, 0.05f,
-                Optional.empty(), List.of()));
-        context.register(DREAMER_3_LIGHT_BLUE_DREAM_PETALS_EMERALD,new VillagerTrade(
+                16, 10, 0.05f).build());
+        context.register(DREAMER_3_LIGHT_BLUE_DREAM_PETALS_EMERALD,VillagerTrade.builder(
                 new TradeCost(ModBlocks.DREAM_PETALS_LIGHT_BLUE, 22),
                 new ItemStackTemplate(Items.EMERALD),
-                16, 10, 0.05f,
-                Optional.empty(), List.of()));
-        context.register(DREAMER_3_BUNCH_OF_ECHO_BERRIES_EMERALD,new VillagerTrade(
+                16, 10, 0.05f).build());
+        context.register(DREAMER_3_BUNCH_OF_ECHO_BERRIES_EMERALD,VillagerTrade.builder(
                 new TradeCost(ModItems.BUNCH_OF_ECHO_BERRIES, 3),
                 new ItemStackTemplate(Items.EMERALD),
-                16, 20, 0.05f,
-                Optional.empty(), List.of()));
-        context.register(DREAMER_3_BUNCH_OF_AMETHYST_SWEET_BERRIES_EMERALD,new VillagerTrade(
+                16, 20, 0.05f).build());
+        context.register(DREAMER_3_BUNCH_OF_AMETHYST_SWEET_BERRIES_EMERALD,VillagerTrade.builder(
                 new TradeCost(ModItems.BUNCH_OF_AMETHYST_SWEET_BERRIES, 3),
                 new ItemStackTemplate(Items.EMERALD),
-                16, 20, 0.05f,
-                Optional.empty(), List.of()));
-        context.register(DREAMER_4_RESIN_CLUMP_EMERALD,new VillagerTrade(
+                16, 20, 0.05f).build());
+        context.register(DREAMER_4_RESIN_CLUMP_EMERALD,VillagerTrade.builder(
                 new TradeCost(Items.RESIN_CLUMP, 22),
                 new ItemStackTemplate(Items.EMERALD),
-                16, 25, 0.05f,
-                Optional.empty(), List.of()));
-        context.register(DREAMER_4_RESIN_ECHO_CLUMP_EMERALD,new VillagerTrade(
+                16, 25, 0.05f).build());
+        context.register(DREAMER_4_RESIN_ECHO_CLUMP_EMERALD,VillagerTrade.builder(
                 new TradeCost(ModItems.RESIN_ECHO_CLUMP, 22),
                 new ItemStackTemplate(Items.EMERALD),
-                16, 25, 0.05f,
-                Optional.empty(), List.of()));
-        context.register(DREAMER_4_ECHO_SCRAP_SHULKER_SHELL,new VillagerTrade(
+                16, 25, 0.05f).build());
+        context.register(DREAMER_4_ECHO_SCRAP_SHULKER_SHELL,VillagerTrade.builder(
                 new TradeCost(ModItems.ECHO_SCRAP, 1),
                 new ItemStackTemplate(Items.SHULKER_SHELL, 2),
-                16, 35, 0.05f,
-                Optional.empty(), List.of()));
-        context.register(DREAMER_4_ECHO_SCRAP_HEAVY_CORE,new VillagerTrade(
+                16, 35, 0.05f).build());
+        context.register(DREAMER_4_ECHO_SCRAP_HEAVY_CORE,VillagerTrade.builder(
                 new TradeCost(ModItems.ECHO_SCRAP, 8),
                 new ItemStackTemplate(Items.HEAVY_CORE, 1),
-                1, 50, 0.05f,
-                Optional.empty(), List.of()));
-        context.register(DREAMER_5_ECHO_SHARD_BROKEN_ETERNITY_MUSIC_DISC,new VillagerTrade(
+                1, 50, 0.05f).build());
+        context.register(DREAMER_5_ECHO_SHARD_BROKEN_ETERNITY_MUSIC_DISC,VillagerTrade.builder(
                 new TradeCost(Items.ECHO_SHARD, 32),
                 new ItemStackTemplate(ModItems.BROKEN_ETERNITY_MUSIC_DISC),
-                1, 40, 0.05f,
-                Optional.empty(), List.of()));
-        context.register(DREAMER_5_ECHO_INGOT_DREAM_ECHO_STATUE,new VillagerTrade(
+                1, 40, 0.05f).build());
+        context.register(DREAMER_5_ECHO_INGOT_DREAM_ECHO_STATUE,VillagerTrade.builder(
                 new TradeCost(ModItems.ECHO_INGOT, 1),
                 new ItemStackTemplate(ModBlocks.DREAM_ECHO_STATUE.asItem(), 1),
-                1, 60, 0.05f,
-                Optional.empty(), List.of()));
+                1, 60, 0.05f).build());
 
     }
 

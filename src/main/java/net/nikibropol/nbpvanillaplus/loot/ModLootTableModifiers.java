@@ -14,8 +14,7 @@ import net.minecraft.world.level.storage.loot.functions.EnchantWithLevelsFunctio
 import net.minecraft.world.level.storage.loot.functions.SetItemCountFunction;
 import net.minecraft.world.level.storage.loot.functions.SetItemDamageFunction;
 import net.minecraft.world.level.storage.loot.predicates.LootItemRandomChanceCondition;
-import net.minecraft.world.level.storage.loot.providers.number.ConstantValue;
-import net.minecraft.world.level.storage.loot.providers.number.UniformGenerator;
+import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProviders;
 import net.nikibropol.nbpvanillaplus.item.ModItems;
 
 public class ModLootTableModifiers {
@@ -31,81 +30,81 @@ public class ModLootTableModifiers {
         // This targets all ancient city chest loot tables
         if(BuiltInLootTables.ANCIENT_CITY.equals(key)) {
             LootPool.Builder echoIngotPoolBuilder = LootPool.lootPool()
-                    .setRolls(ConstantValue.exactly(1))
+                    .setRolls(ContextIntProviders.exactly(1))
                     .when(LootItemRandomChanceCondition.randomChance(0.0001f))
                     .add(LootItem.lootTableItem(ModItems.ECHO_INGOT))
-                    .apply(SetItemCountFunction.setCount(UniformGenerator.between(1f, 1f)).build());
+                    .apply(SetItemCountFunction.setCount(ContextIntProviders.between(1, 1)).build());
             builder.pool(echoIngotPoolBuilder.build());
 
             LootPool.Builder echoUpgradePoolBuilder = LootPool.lootPool()
-                    .setRolls(ConstantValue.exactly(1))
+                    .setRolls(ContextIntProviders.exactly(1))
                     .when(LootItemRandomChanceCondition.randomChance(0.00001f))
                     .add(LootItem.lootTableItem(ModItems.ECHO_UPGRADE_SMITHING_TEMPLATE))
-                    .apply(SetItemCountFunction.setCount(UniformGenerator.between(1f, 1f)).build());
+                    .apply(SetItemCountFunction.setCount(ContextIntProviders.between(1, 1)).build());
             builder.pool(echoUpgradePoolBuilder.build());
 
             LootPool.Builder echoToolPoolBuilder = LootPool.lootPool()
-                    .setRolls(ConstantValue.exactly(1))
+                    .setRolls(ContextIntProviders.exactly(1))
                     .when(LootItemRandomChanceCondition.randomChance(0.000001f))
                     .add(LootItem.lootTableItem(ModItems.ECHO_SWORD)
-                            .apply(SetItemCountFunction.setCount(ConstantValue.exactly(1f))))
+                            .apply(SetItemCountFunction.setCount(ContextIntProviders.exactly(1))))
                     .add(LootItem.lootTableItem(ModItems.ECHO_PICKAXE)
-                            .apply(SetItemCountFunction.setCount(ConstantValue.exactly(1f))))
+                            .apply(SetItemCountFunction.setCount(ContextIntProviders.exactly(1))))
                     .add(LootItem.lootTableItem(ModItems.ECHO_AXE)
-                            .apply(SetItemCountFunction.setCount(ConstantValue.exactly(1f))))
+                            .apply(SetItemCountFunction.setCount(ContextIntProviders.exactly(1))))
                     .add(LootItem.lootTableItem(ModItems.ECHO_SHOVEL)
-                            .apply(SetItemCountFunction.setCount(ConstantValue.exactly(1f))))
+                            .apply(SetItemCountFunction.setCount(ContextIntProviders.exactly(1))))
                     .add(LootItem.lootTableItem(ModItems.ECHO_HOE)
-                            .apply(SetItemCountFunction.setCount(ConstantValue.exactly(1f))))
+                            .apply(SetItemCountFunction.setCount(ContextIntProviders.exactly(1))))
                     .add(LootItem.lootTableItem(ModItems.ECHO_SPEAR)
-                            .apply(SetItemCountFunction.setCount(ConstantValue.exactly(1f))))
+                            .apply(SetItemCountFunction.setCount(ContextIntProviders.exactly(1))))
                     .add(LootItem.lootTableItem(ModItems.ECHO_HELMET)
-                            .apply(SetItemCountFunction.setCount(ConstantValue.exactly(1f))))
+                            .apply(SetItemCountFunction.setCount(ContextIntProviders.exactly(1))))
                     .add(LootItem.lootTableItem(ModItems.ECHO_CHESTPLATE)
-                            .apply(SetItemCountFunction.setCount(ConstantValue.exactly(1f))))
+                            .apply(SetItemCountFunction.setCount(ContextIntProviders.exactly(1))))
                     .add(LootItem.lootTableItem(ModItems.ECHO_LEGGINGS)
-                            .apply(SetItemCountFunction.setCount(ConstantValue.exactly(1f))))
+                            .apply(SetItemCountFunction.setCount(ContextIntProviders.exactly(1))))
                     .add(LootItem.lootTableItem(ModItems.ECHO_BOOTS)
-                            .apply(SetItemCountFunction.setCount(ConstantValue.exactly(1f))))
+                            .apply(SetItemCountFunction.setCount(ContextIntProviders.exactly(1))))
                     .add(LootItem.lootTableItem(ModItems.ECHO_HORSE_ARMOR)
-                            .apply(SetItemCountFunction.setCount(ConstantValue.exactly(1f))))
+                            .apply(SetItemCountFunction.setCount(ContextIntProviders.exactly(1))))
                     .add(LootItem.lootTableItem(ModItems.ECHO_NAUTILUS_ARMOR)
-                            .apply(SetItemCountFunction.setCount(ConstantValue.exactly(1f))).build());
+                            .apply(SetItemCountFunction.setCount(ContextIntProviders.exactly(1))).build());
             builder.pool(echoToolPoolBuilder.build());
 
             LootPool.Builder echoFragmentPoolBuilder = LootPool.lootPool()
-                    .setRolls(ConstantValue.exactly(3))
+                    .setRolls(ContextIntProviders.exactly(3))
                     .when(LootItemRandomChanceCondition.randomChance(0.1f))
                     .add(LootItem.lootTableItem(ModItems.ECHO_FRAGMENT))
-                    .apply(SetItemCountFunction.setCount(UniformGenerator.between(1f, 4f)).build());
+                    .apply(SetItemCountFunction.setCount(ContextIntProviders.between(1, 4)).build());
             builder.pool(echoFragmentPoolBuilder.build());
 
             LootPool.Builder echoBerriesPoolBuilder = LootPool.lootPool()
-                    .setRolls(ConstantValue.exactly(3))
+                    .setRolls(ContextIntProviders.exactly(3))
                     .when(LootItemRandomChanceCondition.randomChance(0.08f))
                     .add(LootItem.lootTableItem(ModItems.ECHOBERRY))
-                    .apply(SetItemCountFunction.setCount(UniformGenerator.between(1f, 2f)).build());
+                    .apply(SetItemCountFunction.setCount(ContextIntProviders.between(1, 2)).build());
             builder.pool(echoBerriesPoolBuilder.build());
 
             LootPool.Builder echoArrowPoolBuilder = LootPool.lootPool()
-                    .setRolls(ConstantValue.exactly(1))
+                    .setRolls(ContextIntProviders.exactly(1))
                     .when(LootItemRandomChanceCondition.randomChance(0.08f))
                     .add(LootItem.lootTableItem(ModItems.ECHO_ARROW))
-                    .apply(SetItemCountFunction.setCount(UniformGenerator.between(1f, 8f)).build());
+                    .apply(SetItemCountFunction.setCount(ContextIntProviders.between(1, 8)).build());
             builder.pool(echoArrowPoolBuilder.build());
 
             LootPool.Builder echoBowPoolBuilder = LootPool.lootPool()
-                    .setRolls(ConstantValue.exactly(1))
+                    .setRolls(ContextIntProviders.exactly(1))
                     .when(LootItemRandomChanceCondition.randomChance(0.01f))
                     .add(LootItem.lootTableItem(ModItems.ECHO_BOW))
-                    .apply(SetItemCountFunction.setCount(UniformGenerator.between(1f, 1f)).build());
+                    .apply(SetItemCountFunction.setCount(ContextIntProviders.between(1, 1)).build());
             builder.pool(echoBowPoolBuilder.build());
 
             LootPool.Builder fusedEchoShardPoolBuilder = LootPool.lootPool()
-                    .setRolls(ConstantValue.exactly(1))
+                    .setRolls(ContextIntProviders.exactly(1))
                     .when(LootItemRandomChanceCondition.randomChance(0.02f))
                     .add(LootItem.lootTableItem(ModItems.FUSED_ECHO_SHARD))
-                    .apply(SetItemCountFunction.setCount(UniformGenerator.between(1f, 2f)).build());
+                    .apply(SetItemCountFunction.setCount(ContextIntProviders.between(1, 2)).build());
             builder.pool(fusedEchoShardPoolBuilder.build());
 
         }

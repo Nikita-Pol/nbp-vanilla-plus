@@ -1,7 +1,5 @@
 package net.nikibropol.nbpvanillaplus.block.custom;
 
-import com.mojang.serialization.MapCodec;
-import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.InteractionResult;
@@ -14,17 +12,9 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.nikibropol.nbpvanillaplus.worldgen.dimension.ModDimensions;
 
 public class AmethystBedBlock extends BedBlock {
-    public static final MapCodec<BedBlock> CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
-            DyeColor.CODEC.fieldOf("color").forGetter(BedBlock::getColor), propertiesCodec()
-    ).apply(instance, AmethystBedBlock::new));
 
     public AmethystBedBlock(DyeColor color, Properties properties) {
         super(color, properties);
-    }
-
-    @Override
-    public MapCodec<BedBlock> codec() {
-        return CODEC;
     }
 
     @Override

@@ -3,7 +3,7 @@ package net.nikibropol.nbpvanillaplus.block.entity.custom;
 import net.fabricmc.fabric.api.menu.v1.ExtendedMenuProvider;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.core.HolderLookup;
+import net.minecraft.core.HolderGetter;
 import net.minecraft.core.NonNullList;
 import net.minecraft.core.component.DataComponentGetter;
 import net.minecraft.core.component.DataComponentMap;
@@ -254,7 +254,7 @@ public class ReinforcedShulkerBoxBlockEntity extends BlockEntity implements Cont
             List<Entity> entities = level.getEntities(null, aabb);
             if (!entities.isEmpty()) {
                 for (Entity entity : entities) {
-                    if (entity.getPistonPushReaction() != PushReaction.IGNORE) {
+                    if (entity.getPistonPushReaction() != PushReaction.IGNORE_ENTITY) {
                         entity.move(
                                 MoverType.SHULKER_BOX,
                                 new Vec3(
@@ -295,7 +295,7 @@ public class ReinforcedShulkerBoxBlockEntity extends BlockEntity implements Cont
     }
 
     @Override
-    public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
+    public CompoundTag getUpdateTag(HolderGetter.Provider registries) {
         return saveWithoutMetadata(registries);
     }
 

@@ -4,21 +4,15 @@ mod.name = "NikiBroPol Vanilla Plus"
 mod.group = "net.nikibropol.nbpvanillaplus"
 mod.version = "1.0.0"
 
-deps.fabric_loader = "0.19.5"
-loomx.loom_version = "1.17-SNAPSHOT"
+deps.fabric_loader = "0.20.1"
+loomx.loom_version = "1.20-SNAPSHOT"
 
-["26.2"]
-mod.mc_compat = "~26.2"
-mod.mc_releases = ["26.2"]
+["26.4.1"]
+mod.mc_compat = "~26.4"
+mod.mc_releases = ["26.4", "26.4.1"]
 
-deps.fabric_api = "0.159.0+26.2"
-deps.cloth_config = "26.2.171"
-deps.modmenu = "20.0.5"
-deps.better_pale_garden = "1.0.0-26.2"
-deps.enhanced_music = "0.0.1-26.2"
-
-["26.3"]
-mod.mc_compat = "~26.3"
-mod.mc_releases = ["26.3"]
-
-deps.fabric_api = "0.160.7+26.3"
+deps.fabric_api = "0.170.1+26.4.1"
+deps.cloth_config = "26.4.173"
+deps.modmenu = "22.0.0-rc.3"
+deps.better_pale_garden = "1.0.0:better-pale-garden:1.0.0-26.4.1"
+deps.enhanced_music = "v0.0.1:nbp-enhanced-music:0.0.1-26.4.1"
