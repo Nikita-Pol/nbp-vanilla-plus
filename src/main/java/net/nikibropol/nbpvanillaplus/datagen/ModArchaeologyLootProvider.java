@@ -56,7 +56,7 @@ public class ModArchaeologyLootProvider extends SimpleFabricLootTableSubProvider
                 .add(single(ModItems.JUST_A_MEMORY_MUSIC_DISC, 25))
                 .add(single(ModItems.DROWNED_DREAM_ARMOR_TRIM, 25))
                 // very rare
-                .add(single(ModItems.ECHO_SCRAP, 30))   // ~3%
+                .add(single(ModItems.ECHO_SCRAP, 10))   // ~1%
                 .add(single(ModItems.ECHO_INGOT, 1));  // ~0.1%
     }
 

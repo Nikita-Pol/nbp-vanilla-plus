@@ -69,20 +69,20 @@ public class ModBlocks {
     public static final Block REINFORCED_OBSIDIAN = registerBlock("reinforced_obsidian",
             properties -> new Block(properties.strength(200f, 5000f)
                     .requiresCorrectToolForDrops()
-                    .pushReaction(PushReaction.IGNORE)), Rarity.COMMON, 64, true);
+                    .pushReaction(PushReaction.BLOCK)), Rarity.COMMON, 64, true);
     public static final Block DREAMED_OBSIDIAN = registerBlock("dreamed_obsidian",
             properties -> new Block(properties.strength(200f, 5000f)
                     .requiresCorrectToolForDrops()
-                    .pushReaction(PushReaction.IGNORE)), Rarity.COMMON, 64, true);
+                    .pushReaction(PushReaction.BLOCK)), Rarity.COMMON, 64, true);
     public static final Block DREAMED_POWERED_OBSIDIAN = registerBlock("dreamed_powered_obsidian",
             properties -> new Block(properties.strength(250f, 6000f)
                     .requiresCorrectToolForDrops()
-                    .pushReaction(PushReaction.IGNORE)), Rarity.COMMON, 64, true);
+                    .pushReaction(PushReaction.BLOCK)), Rarity.COMMON, 64, true);
 
     public static final Block OBSIDIAN_REDSTONE_LAMP = registerBlock("obsidian_redstone_lamp",
             properties -> new ObsidianRedstoneLampBlock(properties.strength(50f, 1200f)
                     .requiresCorrectToolForDrops()
-                    .pushReaction(PushReaction.IGNORE)
+                    .pushReaction(PushReaction.BLOCK)
                     .lightLevel(state -> state.getValue(ObsidianRedstoneLampBlock.LIT) ? 15 : 0)));
 
     public static final Block ECHO_VINES = registerBlockWithoutBlockItem("echo_vines",
