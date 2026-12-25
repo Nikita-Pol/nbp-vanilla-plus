@@ -1,5 +1,5 @@
 plugins {
-	id 'net.fabricmc.fabric-loom' version '1.17-SNAPSHOT'
+	id 'net.fabricmc.fabric-loom' version '1.20-SNAPSHOT'
 	id 'maven-publish'
 	id 'dev.kikugie.stonecutter'
 }
@@ -66,8 +66,8 @@ dependencies {
 	smallMods "${property('deps.enhanced_music')}"
 	runtimeOnly files(configurations.smallMods)
 
-	compileOnly "maven.modrinth:sodium:mc26.2-0.9.1-fabric"
-	runtimeOnly "maven.modrinth:sodium:mc26.2-0.9.1-fabric"
+	compileOnly "maven.modrinth:sodium:mc26.4-0.9.4-fabric"
+	runtimeOnly "maven.modrinth:sodium:mc26.4-0.9.4-fabric"
 }
 
 processResources {
@@ -83,6 +83,7 @@ processResources {
 
 tasks.withType(JavaCompile).configureEach {
 	it.options.release = 25
+	it.options.compilerArgs += ["-Xmaxerrs", "2000"]
 }
 
 java {

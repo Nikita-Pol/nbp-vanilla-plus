@@ -1,6 +1,5 @@
 package net.nikibropol.nbpvanillaplus.block.custom;
 
-import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
@@ -15,6 +14,7 @@ import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.BonemealSource;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.GrowingPlantHeadBlock;
 import net.minecraft.world.level.block.state.BlockBehaviour;
@@ -29,15 +29,9 @@ import net.nikibropol.nbpvanillaplus.item.ModItems;
 import net.nikibropol.nbpvanillaplus.tags.ModTags;
 
 public class EchoVinesBlock extends GrowingPlantHeadBlock {
-    public static final MapCodec<EchoVinesBlock> CODEC = simpleCodec(EchoVinesBlock::new);
     private static final float CHANCE_OF_BERRIES_ON_GROWTH = 0.08F;
 
     protected static final VoxelShape SHAPE = Block.box(1.0, 0.0, 1.0, 15.0, 16.0, 15.0);
-
-    @Override
-    public MapCodec<EchoVinesBlock> codec() {
-        return CODEC;
-    }
 
     public EchoVinesBlock(BlockBehaviour.Properties properties) {
 
@@ -88,17 +82,17 @@ public class EchoVinesBlock extends GrowingPlantHeadBlock {
     }
 
     @Override
-    public boolean isValidBonemealTarget(LevelReader level, BlockPos pos, BlockState state) {
+    public boolean isValidBonemealTarget(LevelReader level, BlockPos pos, BlockState state, BonemealSource source) {
         return !state.getValue(BlockStateProperties.BERRIES);
     }
 
     @Override
-    public boolean isBonemealSuccess(Level level, RandomSource random, BlockPos pos, BlockState state) {
+    public boolean isBonemealSuccess(Level level, RandomSource random, BlockPos pos, BlockState state, BonemealSource source) {
         return true;
     }
 
     @Override
-    public void performBonemeal(net.minecraft.server.level.ServerLevel level, RandomSource random, BlockPos pos, BlockState state) {
+    public void performBonemeal(net.minecraft.server.level.ServerLevel level, RandomSource random, BlockPos pos, BlockState state, BonemealSource source) {
         level.setBlock(pos, state.setValue(BlockStateProperties.BERRIES, true), 2);
     }
 

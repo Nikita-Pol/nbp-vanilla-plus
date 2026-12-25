@@ -2,10 +2,12 @@ package net.nikibropol.nbpvanillaplus.datagen;
 
 import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricRecipeProvider;
+import net.minecraft.advancements.Advancement;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.recipes.*;
+import net.minecraft.data.worldgen.BootstrapContext;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.tags.BlockTags;
@@ -14,6 +16,7 @@ import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.CookingBookCategory;
 import net.minecraft.world.item.crafting.Ingredient;
+import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.item.crafting.SmeltingRecipe;
 import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.Block;
@@ -34,10 +37,13 @@ public class ModRecipeProvider extends FabricRecipeProvider {
     }
 
     @Override
-    protected RecipeProvider createRecipeProvider(HolderLookup.Provider registries, RecipeOutput output) {
-        return new RecipeProvider(registries, output) {
+    protected RecipeProvider createRecipeProvider(HolderLookup.Provider registries, BootstrapContext<Recipe<?>> recipes,
+                                                  BootstrapContext<Advancement> advancements) {
+        return new RecipeProvider(recipes, advancements) {
             @Override
             public void buildRecipes() {
+                new ModBrewingProvider(output).buildRecipes();
+
                 List<ItemLike> SMELTABLE_OBSIDIAN = List.of(Items.OBSIDIAN);
                 List<ItemLike> SMELTABLE_RESIN_ECHO_BRICKS = List.of(ModBlocks.RESIN_ECHO_BLOCK);
 
@@ -700,16 +706,16 @@ public class ModRecipeProvider extends FabricRecipeProvider {
                         .unlockedBy(getHasName(ModBlocks.DREAM_LIGHT_BLUE_PLANKS), has(ModBlocks.DREAM_LIGHT_BLUE_PLANKS))
                         .group("dream_light_blue_wood_hanging_sign").save(output);
 
-                trimSmithing(ModItems.DREAM_ARMOR_TRIM, ModTrimPatterns.DREAM, ResourceKey.create(Registries.RECIPE,
+                trimSmithing(ModItems.getRK(ModItems.DREAM_ARMOR_TRIM), ModTrimPatterns.DREAM, ResourceKey.create(Registries.RECIPE,
                         Identifier.fromNamespaceAndPath(NBPVanillaPlus.MOD_ID, "dream_armor_trim")));
                 copySmithingTemplate(ModItems.DREAM_ARMOR_TRIM, ModBlocks.DREAMED_OBSIDIAN);
-                trimSmithing(ModItems.DROWNED_DREAM_ARMOR_TRIM, ModTrimPatterns.DROWNED_DREAM, ResourceKey.create(Registries.RECIPE,
+                trimSmithing(ModItems.getRK(ModItems.DROWNED_DREAM_ARMOR_TRIM), ModTrimPatterns.DROWNED_DREAM, ResourceKey.create(Registries.RECIPE,
                         Identifier.fromNamespaceAndPath(NBPVanillaPlus.MOD_ID, "drowned_dream_armor_trim")));
                 copySmithingTemplate(ModItems.DROWNED_DREAM_ARMOR_TRIM, ModBlocks.DREAMED_OBSIDIAN);
-                trimSmithing(ModItems.CREAKED_ARMOR_TRIM, ModTrimPatterns.CREAKED, ResourceKey.create(Registries.RECIPE,
+                trimSmithing(ModItems.getRK(ModItems.CREAKED_ARMOR_TRIM), ModTrimPatterns.CREAKED, ResourceKey.create(Registries.RECIPE,
                         Identifier.fromNamespaceAndPath(NBPVanillaPlus.MOD_ID, "creaked_armor_trim")));
                 copySmithingTemplate(ModItems.CREAKED_ARMOR_TRIM, Items.PALE_MOSS_BLOCK);
-                trimSmithing(ModItems.SCULKED_ARMOR_TRIM, ModTrimPatterns.SCULKED, ResourceKey.create(Registries.RECIPE,
+                trimSmithing(ModItems.getRK(ModItems.SCULKED_ARMOR_TRIM), ModTrimPatterns.SCULKED, ResourceKey.create(Registries.RECIPE,
                         Identifier.fromNamespaceAndPath(NBPVanillaPlus.MOD_ID, "sculked_armor_trim")));
                 copySmithingTemplate(ModItems.SCULKED_ARMOR_TRIM, Blocks.SCULK);
             }

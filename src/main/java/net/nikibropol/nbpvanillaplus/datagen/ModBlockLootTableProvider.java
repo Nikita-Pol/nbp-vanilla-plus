@@ -25,16 +25,14 @@ import net.minecraft.world.level.storage.loot.entries.LootItem;
 import net.minecraft.world.level.storage.loot.functions.ApplyBonusCount;
 import net.minecraft.world.level.storage.loot.functions.CopyBlockState;
 import net.minecraft.world.level.storage.loot.functions.SetItemCountFunction;
-import net.minecraft.world.level.storage.loot.predicates.LootItemBlockStatePropertyCondition;
+import net.minecraft.world.level.storage.loot.predicates.MatchBlock;
 import net.minecraft.world.level.storage.loot.predicates.LootItemRandomChanceCondition;
 import net.minecraft.world.level.storage.loot.predicates.LootItemRandomChanceWithEnchantedBonusCondition;
-import net.minecraft.world.level.storage.loot.providers.number.ConstantValue;
-import net.minecraft.world.level.storage.loot.providers.number.UniformGenerator;
+import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProviders;
 import net.nikibropol.nbpvanillaplus.block.ModBlocks;
 import net.nikibropol.nbpvanillaplus.block.custom.*;
 import net.nikibropol.nbpvanillaplus.item.ModItems;
 import net.nikibropol.nbpvanillaplus.tags.ModTags;
-import org.lwjgl.system.macosx.MacOSXLibraryDL;
 
 import java.util.concurrent.CompletableFuture;
 
@@ -46,7 +44,6 @@ public class ModBlockLootTableProvider extends FabricBlockLootSubProvider {
 
     @Override
     public void generate() {
-        var enchantments = this.registries.lookupOrThrow(Registries.ENCHANTMENT);
 
         dropSelf(ModBlocks.DREAM_GREEN_WOOD);
         dropSelf(ModBlocks.DREAM_GREEN_LOG);
@@ -139,7 +136,7 @@ public class ModBlockLootTableProvider extends FabricBlockLootSubProvider {
         add(ModBlocks.ECHO_CREAKING_HEART, block ->
                 createSilkTouchDispatchTable(block,applyExplosionDecay(block,
                                 LootItem.lootTableItem(Items.RESIN_CLUMP)
-                                        .apply(SetItemCountFunction.setCount(UniformGenerator.between(1.0F, 3.0F)))
+                                        .apply(SetItemCountFunction.setCount(ContextIntProviders.between(1, 3)))
                                         .apply(ApplyBonusCount.addUniformBonusCount(enchantments.getOrThrow(Enchantments.FORTUNE))))));
         dropSelf(ModBlocks.ECHO_MAGMA);
         dropSelf(ModBlocks.REINFORCED_OBSIDIAN);
@@ -151,82 +148,74 @@ public class ModBlockLootTableProvider extends FabricBlockLootSubProvider {
                 add(bed, block -> createSinglePropConditionTable(block, BedBlock.PART, BedPart.HEAD)));
 
         this.add(ModBlocks.STRANGE_BEETROOT_CROP, this.createCropDrops(ModBlocks.STRANGE_BEETROOT_CROP, ModItems.STRANGE_BEETROOT,
-                ModItems.STRANGE_BEETROOT_SEEDS, LootItemBlockStatePropertyCondition.hasBlockStateProperties(ModBlocks.STRANGE_BEETROOT_CROP)
-                        .setProperties(StatePropertiesPredicate.Builder.properties().hasProperty(StrangeBeetrootCropBlock.AGE, StrangeBeetrootCropBlock.MAX_AGE))));
+                ModItems.STRANGE_BEETROOT_SEEDS, MatchBlock.blockMatches(this.blocks, ModBlocks.STRANGE_BEETROOT_CROP, StatePropertiesPredicate.Builder.properties().hasProperty(StrangeBeetrootCropBlock.AGE, StrangeBeetrootCropBlock.MAX_AGE))));
 
         this.add(ModBlocks.FLOWTAREM_CROP, this.createCropDrops(ModBlocks.FLOWTAREM_CROP, ModItems.FLOWTAREM,
-                ModItems.FLOWTAREM_SEEDS, LootItemBlockStatePropertyCondition.hasBlockStateProperties(ModBlocks.FLOWTAREM_CROP)
-                        .setProperties(StatePropertiesPredicate.Builder.properties().hasProperty(FlowtaremCropBlock.AGE, FlowtaremCropBlock.MAX_AGE))));
+                ModItems.FLOWTAREM_SEEDS, MatchBlock.blockMatches(this.blocks, ModBlocks.FLOWTAREM_CROP, StatePropertiesPredicate.Builder.properties().hasProperty(FlowtaremCropBlock.AGE, FlowtaremCropBlock.MAX_AGE))));
 
         this.add(ModBlocks.DREAM_FLOWER, LootTable.lootTable()
                 .withPool(this.applyExplosionDecay(ModBlocks.DREAM_FLOWER, LootPool.lootPool()
                         .add(LootItem.lootTableItem(ModItems.DREAM_SEEDS))))
                 .withPool(this.applyExplosionDecay(ModBlocks.DREAM_FLOWER, LootPool.lootPool()
-                        .when(LootItemBlockStatePropertyCondition.hasBlockStateProperties(ModBlocks.DREAM_FLOWER)
-                                .setProperties(StatePropertiesPredicate.Builder.properties()
+                        .when(MatchBlock.blockMatches(this.blocks, ModBlocks.DREAM_FLOWER, StatePropertiesPredicate.Builder.properties()
                                         .hasProperty(DreamFlowerBlock.AGE, DreamFlowerBlock.MAX_AGE)))
                         .add(LootItem.lootTableItem(ModBlocks.DREAM_PETALS_GREEN).setWeight(1))
-                                .apply(SetItemCountFunction.setCount(UniformGenerator.between(1.0F, 2.0F)))
+                                .apply(SetItemCountFunction.setCount(ContextIntProviders.between(1, 2)))
                                 .apply(ApplyBonusCount.addUniformBonusCount(enchantments.getOrThrow(Enchantments.FORTUNE)))
                         .add(LootItem.lootTableItem(ModBlocks.DREAM_PETALS_BLUE).setWeight(1))
-                            .apply(SetItemCountFunction.setCount(UniformGenerator.between(1.0F, 2.0F)))
+                            .apply(SetItemCountFunction.setCount(ContextIntProviders.between(1, 2)))
                             .apply(ApplyBonusCount.addUniformBonusCount(enchantments.getOrThrow(Enchantments.FORTUNE)))
                         .add(LootItem.lootTableItem(ModBlocks.DREAM_PETALS_PURPLE).setWeight(1))
-                            .apply(SetItemCountFunction.setCount(UniformGenerator.between(1.0F, 2.0F)))
+                            .apply(SetItemCountFunction.setCount(ContextIntProviders.between(1, 2)))
                             .apply(ApplyBonusCount.addUniformBonusCount(enchantments.getOrThrow(Enchantments.FORTUNE)))
                         .add(LootItem.lootTableItem(ModBlocks.DREAM_PETALS_LIGHT_BLUE).setWeight(1))
-                            .apply(SetItemCountFunction.setCount(UniformGenerator.between(1.0F, 2.0F)))
+                            .apply(SetItemCountFunction.setCount(ContextIntProviders.between(1, 2)))
                             .apply(ApplyBonusCount.addUniformBonusCount(enchantments.getOrThrow(Enchantments.FORTUNE)))))
                 .withPool(this.applyExplosionDecay(ModBlocks.DREAM_FLOWER, LootPool.lootPool()
-                        .setRolls(ConstantValue.exactly(1))
-                        .when(LootItemBlockStatePropertyCondition.hasBlockStateProperties(ModBlocks.DREAM_FLOWER)
-                                .setProperties(StatePropertiesPredicate.Builder.properties()
+                        .setRolls(ContextIntProviders.exactly(1))
+                        .when(MatchBlock.blockMatches(this.blocks, ModBlocks.DREAM_FLOWER, StatePropertiesPredicate.Builder.properties()
                                         .hasProperty(DreamFlowerBlock.AGE, DreamFlowerBlock.MAX_AGE)))
                         .add(LootItem.lootTableItem(ModItems.DREAM_SEEDS)
                                 .apply(ApplyBonusCount.addUniformBonusCount(
                                         enchantments.getOrThrow(Enchantments.FORTUNE)))
-                                .apply(SetItemCountFunction.setCount(UniformGenerator.between(0.0F, 1.0F)))))));
+                                .apply(SetItemCountFunction.setCount(ContextIntProviders.between(0, 1)))))));
 
         this.add(ModBlocks.AMETHYST_SWEET_BERRIES_BUSH, block -> this.applyExplosionDecay(block,
                 LootTable.lootTable().withPool(LootPool.lootPool()
-                        .when(LootItemBlockStatePropertyCondition.hasBlockStateProperties(ModBlocks.AMETHYST_SWEET_BERRIES_BUSH)
-                                .setProperties(StatePropertiesPredicate.Builder.properties()
+                        .when(MatchBlock.blockMatches(this.blocks, ModBlocks.AMETHYST_SWEET_BERRIES_BUSH, StatePropertiesPredicate.Builder.properties()
                                     .hasProperty(AmethystSweetBerriesBushBlock.AGE, 3)))
                                 .add(LootItem.lootTableItem(ModItems.AMETHYST_SWEET_BERRIES)).apply(SetItemCountFunction
-                                        .setCount(UniformGenerator.between(2.0F, 3.0F)))
+                                        .setCount(ContextIntProviders.between(2, 3)))
                                 .apply(ApplyBonusCount.addUniformBonusCount(enchantments.getOrThrow(Enchantments.FORTUNE))))
-                                .withPool(LootPool.lootPool().when(LootItemBlockStatePropertyCondition
-                                        .hasBlockStateProperties(ModBlocks.AMETHYST_SWEET_BERRIES_BUSH)
-                                .setProperties(StatePropertiesPredicate.Builder.properties()
+                                .withPool(LootPool.lootPool().when(MatchBlock.blockMatches(this.blocks, ModBlocks.AMETHYST_SWEET_BERRIES_BUSH, StatePropertiesPredicate.Builder.properties()
                                         .hasProperty(AmethystSweetBerriesBushBlock.AGE, 2)))
                                 .add(LootItem.lootTableItem(ModItems.AMETHYST_SWEET_BERRIES))
-                                .apply(SetItemCountFunction.setCount(UniformGenerator.between(1.0F, 2.0F)))
+                                .apply(SetItemCountFunction.setCount(ContextIntProviders.between(1, 2)))
                                 .apply(ApplyBonusCount.addUniformBonusCount(enchantments.getOrThrow(Enchantments.FORTUNE))))));
 
 
         /*this.add(ModBlocks.DREAM_PETALS_GREEN, LootTable.lootTable()
                 .withPool(LootPool.lootPool()
-                        .setRolls(ConstantValue.exactly(1))
+                        .setRolls(ContextIntProviders.exactly(1))
                         .add(LootItem.lootTableItem(ModBlocks.DREAM_PETALS_GREEN))));
         this.add(ModBlocks.DREAM_PETALS_BLUE, LootTable.lootTable()
                 .withPool(LootPool.lootPool()
-                        .setRolls(ConstantValue.exactly(1))
+                        .setRolls(ContextIntProviders.exactly(1))
                         .add(LootItem.lootTableItem(ModBlocks.DREAM_PETALS_BLUE))));
         this.add(ModBlocks.DREAM_PETALS_PURPLE, LootTable.lootTable()
                 .withPool(LootPool.lootPool()
-                        .setRolls(ConstantValue.exactly(1))
+                        .setRolls(ContextIntProviders.exactly(1))
                         .add(LootItem.lootTableItem(ModBlocks.DREAM_PETALS_PURPLE))));
         this.add(ModBlocks.DREAM_PETALS_LIGHT_BLUE, LootTable.lootTable()
                 .withPool(LootPool.lootPool()
-                        .setRolls(ConstantValue.exactly(1))
+                        .setRolls(ContextIntProviders.exactly(1))
                         .add(LootItem.lootTableItem(ModBlocks.DREAM_PETALS_LIGHT_BLUE))));*/
     }
 
-    public LootTable.Builder createMultipleOreDrops(final Block block, Item item, float minDrops, float maxDrops){
-        HolderLookup.RegistryLookup<Enchantment> enchantments = this.registries.lookupOrThrow(Registries.ENCHANTMENT);
+    public LootTable.Builder createMultipleOreDrops(final Block block, Item item, int minDrops, int maxDrops){
 
         return this.createSilkTouchDispatchTable(block, this.applyExplosionDecay(block, LootItem.lootTableItem(item)
-                .apply(SetItemCountFunction.setCount(UniformGenerator.between(minDrops, maxDrops)))
+                .apply(SetItemCountFunction.setCount(ContextIntProviders.between(minDrops, maxDrops)))
                 .apply(ApplyBonusCount.addOreBonusCount(enchantments.getOrThrow(Enchantments.FORTUNE)))));
     }
 

@@ -7,6 +7,7 @@ import net.minecraft.data.worldgen.BootstrapContext;
 import net.minecraft.data.worldgen.placement.VegetationPlacements;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.util.ARGB;
 import net.minecraft.world.attribute.EnvironmentAttributes;
 import net.minecraft.world.level.biome.*;
 import net.minecraft.world.level.levelgen.GenerationStep;
@@ -32,11 +33,9 @@ public class ModBiomes {
     }
 
 
-    private static int argb(int rgb) { return 0xFF000000 | rgb; }
-
     private static Biome Dream(BootstrapContext<Biome> context, int grass, int leaves, int water, int fog, int sky, ResourceKey<PlacedFeature> dreamWoodPlacedKey) {
         var placed = context.lookup(Registries.PLACED_FEATURE);
-        var carvers = context.lookup(Registries.CONFIGURED_CARVER);
+        var carvers = context.lookup(Registries.CARVER);
 
         BiomeGenerationSettings.Builder biomeGenerationSettings = new BiomeGenerationSettings.Builder(placed, carvers);
         biomeGenerationSettings.addFeature(GenerationStep.Decoration.VEGETAL_DECORATION, dreamWoodPlacedKey);
@@ -51,9 +50,9 @@ public class ModBiomes {
                         .grassColorOverride(grass)
                         .foliageColorOverride(leaves)
                         .build())
-                .setAttribute(EnvironmentAttributes.FOG_COLOR, argb(fog))
-                .setAttribute(EnvironmentAttributes.SKY_COLOR, argb(sky))
-                .setAttribute(EnvironmentAttributes.CLOUD_COLOR, argb(0x2E3350))
+                .setAttribute(EnvironmentAttributes.FOG_COLOR, ARGB.vector3fFromRGB24(fog))
+                .setAttribute(EnvironmentAttributes.SKY_COLOR, ARGB.vector3fFromRGB24(sky))
+                .setAttribute(EnvironmentAttributes.CLOUD_COLOR, ARGB.vector4fFromARGB32(0xFF2E3350))
                 .setAttribute(EnvironmentAttributes.FOG_START_DISTANCE, 4.0f)
                 .setAttribute(EnvironmentAttributes.FOG_END_DISTANCE, 64.0f)
                 .mobSpawnSettings(new MobSpawnSettings.Builder().build())

@@ -1,6 +1,7 @@
 package net.nikibropol.nbpvanillaplus.item;
 
 import net.minecraft.ChatFormatting;
+import net.minecraft.core.Direction;
 import net.minecraft.core.Holder;
 import net.minecraft.core.Registry;
 import net.minecraft.core.component.DataComponents;
@@ -122,7 +123,7 @@ public static final Item DREAM_BREAD = registerItem("dream_bread",
             properties -> new Item(properties.useItemDescriptionPrefix()));
 
     public static final Item DREAM_SEEDS = registerItem("dream_seeds",
-            properties -> new PlaceOnWaterBlockItem(ModBlocks.DREAM_FLOWER, properties.useItemDescriptionPrefix()));
+            properties -> new PlaceOnFluidBlockItem(ModBlocks.DREAM_FLOWER, properties.useItemDescriptionPrefix()));
 
     public static final Item COBBLER = registerItem("cobbler", properties -> new CobblerItem(properties.durability(128)));
     public static final Item ECHO_SWORD = registerItem("echo_sword",
@@ -132,13 +133,13 @@ public static final Item DREAM_BREAD = registerItem("dream_bread",
             properties -> new Item(properties.pickaxe(ModToolMaterials.ECHO_INGOT, 0f, -2.8f)
                     .fireResistant().rarity(Rarity.UNCOMMON)));
     public static final Item ECHO_AXE = registerItem("echo_axe",
-            properties -> new AxeItem(ModToolMaterials.ECHO_INGOT, 6f, -3.0f, properties
+            properties -> new Item(properties.axe(ModToolMaterials.ECHO_INGOT, 6f, -3.0f)
                     .fireResistant().rarity(Rarity.UNCOMMON)));
     public static final Item ECHO_SHOVEL = registerItem("echo_shovel",
-            properties -> new ShovelItem(ModToolMaterials.ECHO_INGOT, -1f, -3.0f, properties
+            properties -> new Item(properties.shovel(ModToolMaterials.ECHO_INGOT, -1f, -3.0f)
                     .fireResistant().rarity(Rarity.UNCOMMON)));
     public static final Item ECHO_HOE = registerItem("echo_hoe",
-            properties -> new HoeItem(ModToolMaterials.ECHO_INGOT, -7f, 0f, properties
+            properties -> new Item(properties.hoe(ModToolMaterials.ECHO_INGOT, -7f, 0f)
                     .fireResistant().rarity(Rarity.UNCOMMON)));
     public static final Item ECHO_SPEAR = registerItem("echo_spear",
             properties -> new Item(properties.spear(ModToolMaterials.ECHO_INGOT, 1.35f, 2.5f, 0.25f,
@@ -202,26 +203,26 @@ public static final Item DREAM_BREAD = registerItem("dream_bread",
             properties -> new Item(properties.stacksTo(1).rarity(Rarity.RARE)));
 
     public static final Item DREAM_GREEN_WOOD_SIGN = registerItem("dream_green_wood_sign",
-            properties -> new SignItem(ModBlocks.DREAM_GREEN_WOOD_SIGN, ModBlocks.DREAM_GREEN_WOOD_WALL_SIGN, properties.stacksTo(16)));
+            properties -> new StandingAndWallBlockItem(ModBlocks.DREAM_GREEN_WOOD_SIGN, ModBlocks.DREAM_GREEN_WOOD_WALL_SIGN, Direction.DOWN, properties.stacksTo(16).signText()));
     public static final Item DREAM_GREEN_WOOD_HANGING_SIGN = registerItem("dream_green_wood_hanging_sign",
-            properties -> new HangingSignItem(ModBlocks.DREAM_GREEN_WOOD_HANGING_SIGN, ModBlocks.DREAM_GREEN_WOOD_WALL_HANGING_SIGN, properties.stacksTo(16)));
+            properties -> new HangingSignItem(ModBlocks.DREAM_GREEN_WOOD_HANGING_SIGN, ModBlocks.DREAM_GREEN_WOOD_WALL_HANGING_SIGN, properties.stacksTo(16).signText()));
     public static final Item DREAM_PURPLE_WOOD_SIGN = registerItem("dream_purple_wood_sign",
-            properties -> new SignItem(ModBlocks.DREAM_PURPLE_WOOD_SIGN, ModBlocks.DREAM_PURPLE_WOOD_WALL_SIGN, properties.stacksTo(16)));
+            properties -> new StandingAndWallBlockItem(ModBlocks.DREAM_PURPLE_WOOD_SIGN, ModBlocks.DREAM_PURPLE_WOOD_WALL_SIGN, Direction.DOWN, properties.stacksTo(16).signText()));
     public static final Item DREAM_PURPLE_WOOD_HANGING_SIGN = registerItem("dream_purple_wood_hanging_sign",
-            properties -> new HangingSignItem(ModBlocks.DREAM_PURPLE_WOOD_HANGING_SIGN, ModBlocks.DREAM_PURPLE_WOOD_WALL_HANGING_SIGN, properties.stacksTo(16)));
+            properties -> new HangingSignItem(ModBlocks.DREAM_PURPLE_WOOD_HANGING_SIGN, ModBlocks.DREAM_PURPLE_WOOD_WALL_HANGING_SIGN, properties.stacksTo(16).signText()));
     public static final Item DREAM_BLUE_WOOD_SIGN = registerItem("dream_blue_wood_sign",
-            properties -> new SignItem(ModBlocks.DREAM_BLUE_WOOD_SIGN, ModBlocks.DREAM_BLUE_WOOD_WALL_SIGN, properties.stacksTo(16)));
+            properties -> new StandingAndWallBlockItem(ModBlocks.DREAM_BLUE_WOOD_SIGN, ModBlocks.DREAM_BLUE_WOOD_WALL_SIGN, Direction.DOWN, properties.stacksTo(16).signText()));
     public static final Item DREAM_BLUE_WOOD_HANGING_SIGN = registerItem("dream_blue_wood_hanging_sign",
-            properties -> new HangingSignItem(ModBlocks.DREAM_BLUE_WOOD_HANGING_SIGN, ModBlocks.DREAM_BLUE_WOOD_WALL_HANGING_SIGN, properties.stacksTo(16)));
+            properties -> new HangingSignItem(ModBlocks.DREAM_BLUE_WOOD_HANGING_SIGN, ModBlocks.DREAM_BLUE_WOOD_WALL_HANGING_SIGN, properties.stacksTo(16).signText()));
     public static final Item DREAM_LIGHT_BLUE_WOOD_SIGN = registerItem("dream_light_blue_wood_sign",
-            properties -> new SignItem(ModBlocks.DREAM_LIGHT_BLUE_WOOD_SIGN, ModBlocks.DREAM_LIGHT_BLUE_WOOD_WALL_SIGN, properties.stacksTo(16)));
+            properties -> new StandingAndWallBlockItem(ModBlocks.DREAM_LIGHT_BLUE_WOOD_SIGN, ModBlocks.DREAM_LIGHT_BLUE_WOOD_WALL_SIGN, Direction.DOWN, properties.stacksTo(16).signText()));
     public static final Item DREAM_LIGHT_BLUE_WOOD_HANGING_SIGN = registerItem("dream_light_blue_wood_hanging_sign",
-            properties -> new HangingSignItem(ModBlocks.DREAM_LIGHT_BLUE_WOOD_HANGING_SIGN, ModBlocks.DREAM_LIGHT_BLUE_WOOD_WALL_HANGING_SIGN, properties.stacksTo(16)));
+            properties -> new HangingSignItem(ModBlocks.DREAM_LIGHT_BLUE_WOOD_HANGING_SIGN, ModBlocks.DREAM_LIGHT_BLUE_WOOD_WALL_HANGING_SIGN, properties.stacksTo(16).signText()));
 
     public static final Item RESIN_ECHO_CLUMP = registerItem("resin_echo_clump",
             properties -> new BlockItem(ModBlocks.RESIN_ECHO_CLUMP, properties.useItemDescriptionPrefix().rarity(Rarity.UNCOMMON)));
     public static final Item ECHO_CREAKING_SPAWN_EGG = registerItem("echo_creaking_spawn_egg",
-            properties -> new SpawnEggItem(properties.spawnEgg(ModEntities.ECHO_CREAKING)));
+            properties -> new SpawnEggItem(properties.spawns(ModEntities.ECHO_CREAKING)));
 
     public static final Item LIGHT_SCANNER = registerItem("light_scanner",
             properties -> new LightScannerItem(properties.stacksTo(1).rarity(Rarity.UNCOMMON),

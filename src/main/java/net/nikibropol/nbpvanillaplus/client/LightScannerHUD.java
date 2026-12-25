@@ -2,7 +2,6 @@ package net.nikibropol.nbpvanillaplus.client;
 
 import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.VanillaHudElements;
-import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.core.BlockPos;
@@ -25,7 +24,7 @@ public class LightScannerHUD {
         );
     }
 
-    private static void render(GuiGraphicsExtractor graphics, DeltaTracker deltaTracker) {
+    private static void render(GuiGraphicsExtractor graphics) {
         Minecraft mc = Minecraft.getInstance();
         if (mc.player == null || mc.level == null || mc.gui.hud.isHidden()) {
             return;

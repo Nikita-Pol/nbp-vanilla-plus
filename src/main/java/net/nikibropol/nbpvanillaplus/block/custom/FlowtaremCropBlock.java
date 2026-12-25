@@ -1,6 +1,5 @@
 package net.nikibropol.nbpvanillaplus.block.custom;
 
-import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.ItemLike;
@@ -17,7 +16,6 @@ public class FlowtaremCropBlock extends CropBlock {
 
     public static int MAX_AGE = 3;
     public static IntegerProperty AGE = IntegerProperty.create("age", 0, MAX_AGE);
-    public static final MapCodec<FlowtaremCropBlock> CODEC = simpleCodec(FlowtaremCropBlock::new);
     private static final VoxelShape[] SHAPES = Block.boxes(7, age -> Block.column(16.0, 0.0, 2 + age));
 
     public FlowtaremCropBlock(Properties properties) {
@@ -29,10 +27,6 @@ public class FlowtaremCropBlock extends CropBlock {
         builder.add(AGE);
     }
 
-    @Override
-    public MapCodec<FlowtaremCropBlock> codec() {
-        return CODEC;
-    }
     @Override
     protected ItemLike getBaseSeedId() {
         return ModItems.FLOWTAREM_SEEDS;

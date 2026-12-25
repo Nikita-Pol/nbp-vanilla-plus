@@ -2,34 +2,34 @@ package net.nikibropol.nbpvanillaplus.datagen;
 
 import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
-import net.minecraft.client.data.models.ItemModelGenerators;
-import net.minecraft.client.renderer.texture.atlas.SpriteSource;
-import net.minecraft.client.renderer.texture.atlas.SpriteSources;
-import net.minecraft.client.renderer.texture.atlas.sources.PalettedPermutations;
+import com.mojang.serialization.Codec;
+import net.minecraft.client.resources.metadata.texture.PaletteMetadataSection;
 import net.minecraft.client.resources.model.EquipmentClientInfo;
 import net.minecraft.core.HolderLookup;
-import net.minecraft.data.AtlasIds;
 import net.minecraft.data.CachedOutput;
 import net.minecraft.data.DataProvider;
 import net.minecraft.data.PackOutput;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.DyeColor;
-import net.minecraft.world.item.equipment.trim.MaterialAssetGroup;
 import net.minecraft.world.item.equipment.trim.TrimPattern;
 import net.nikibropol.nbpvanillaplus.NBPVanillaPlus;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Map;
-import java.util.TreeMap;
 import java.util.concurrent.CompletableFuture;
 
 public class ModAtlasProvider implements DataProvider {
+    private static final Identifier TRIM_BASE = Identifier.withDefaultNamespace("trim_base");
+    private static final Codec<PaletteMetadataSection> PALETTE_META =
+            PaletteMetadataSection.TYPE.codec().fieldOf(PaletteMetadataSection.TYPE.name()).codec();
+
     private final PackOutput.PathProvider pathProvider;
+    private final PackOutput.PathProvider textures;
 
     public ModAtlasProvider(PackOutput packOutput, CompletableFuture<HolderLookup.Provider> completableFuture) {
         this.pathProvider = packOutput.createPathProvider(PackOutput.Target.RESOURCE_PACK, "atlases");
+        this.textures = packOutput.createPathProvider(PackOutput.Target.RESOURCE_PACK, "textures");
     }
 
     @Override
@@ -49,12 +49,19 @@ public class ModAtlasProvider implements DataProvider {
 
         }
 
-        return CompletableFuture.allOf(
-                DataProvider.saveStable(cache, root, this.pathProvider.file(Identifier.withDefaultNamespace("shulker_boxes"), "json")),
-                DataProvider.saveStable(cache, SpriteSources.FILE_CODEC, armorTrims(), this.pathProvider.json(AtlasIds.ARMOR_TRIMS)));
+        List<CompletableFuture<?>> files = new ArrayList<>();
+        files.add(DataProvider.saveStable(cache, root,
+                this.pathProvider.file(Identifier.withDefaultNamespace("shulker_boxes"), "json")));
+
+        // each trim texture tells the game which base palette it is drawn in
+        for (Identifier texture : trimTextures()) {
+            files.add(DataProvider.saveStable(cache, PALETTE_META, new PaletteMetadataSection(TRIM_BASE),
+                    this.textures.file(texture, "png.mcmeta")));
+        }
+        return CompletableFuture.allOf(files.toArray(CompletableFuture[]::new));
     }
 
-    private static List<SpriteSource> armorTrims() {
+    private static List<Identifier> trimTextures() {
         List<Identifier> textures = new ArrayList<>();
         for (ResourceKey<TrimPattern> pattern : ModTrimPatterns.ALL) {
             for (EquipmentClientInfo.LayerType layer : List.of(
@@ -62,21 +69,7 @@ public class ModAtlasProvider implements DataProvider {
                 textures.add(pattern.identifier().withPrefix(layer.trimAssetPrefix() + "/"));
             }
         }
-
-        Map<String, Identifier> palettes = new TreeMap<>();
-        for (ItemModelGenerators.TrimMaterialData material : ItemModelGenerators.TRIM_MATERIAL_MODELS) {
-            addPalette(palettes, material.assets().base());
-            material.assets().overrides().values().forEach(asset -> addPalette(palettes, asset)); // *_darker
-        }
-        return List.of(new PalettedPermutations(textures, palette("trim_palette"), palettes));
-    }
-
-    private static void addPalette(Map<String, Identifier> palettes, MaterialAssetGroup.AssetInfo asset) {
-        palettes.put(asset.suffix(), palette(asset.suffix()));
-    }
-
-    private static Identifier palette(String name) {
-        return Identifier.withDefaultNamespace("trims/color_palettes/" + name);
+        return textures;
     }
 
     @Override

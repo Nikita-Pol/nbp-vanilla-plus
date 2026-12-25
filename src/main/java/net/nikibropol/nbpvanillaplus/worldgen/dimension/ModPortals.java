@@ -63,7 +63,8 @@ public class ModPortals {
                         shape.get().fill(level);
                         level.playSound(null, inside, SoundEvents.PORTAL_TRIGGER, SoundSource.BLOCKS, 1.0f, 1.0f);
                         if (!player.getAbilities().instabuild) held.shrink(1);
-                        level.playSound(null, inside, SoundEvents.GLASS_BREAK, SoundSource.BLOCKS, 1.0f, 1.0f);
+                        SoundEvents.GLASS.breakSound().ifPresent(sound ->
+                                level.playSound(null, inside, sound.value(), SoundSource.BLOCKS, 1.0f, 1.0f));
                         return InteractionResult.SUCCESS;
                     }
                 }

@@ -15,8 +15,7 @@ import net.minecraft.world.level.storage.loot.entries.LootItem;
 import net.minecraft.world.level.storage.loot.functions.EnchantRandomlyFunction;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
 import net.minecraft.world.level.storage.loot.predicates.LootItemRandomChanceCondition;
-import net.minecraft.world.level.storage.loot.providers.number.ConstantValue;
-import net.minecraft.world.level.storage.loot.providers.number.UniformGenerator;
+import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProviders;
 import net.nikibropol.nbpvanillaplus.NBPVanillaPlus;
 import net.nikibropol.nbpvanillaplus.block.ModBlocks;
 import net.nikibropol.nbpvanillaplus.item.ModItems;
@@ -75,7 +74,7 @@ public class ModChestLootProvider extends SimpleFabricLootTableSubProvider {
     }
 
     private static LootPool.Builder mainPool(Color color) {
-        return LootPool.lootPool().setRolls(UniformGenerator.between(4, 8))
+        return LootPool.lootPool().setRolls(ContextIntProviders.between(4, 8))
                 .add(entry(color.petals(), 5, 1, 7))
                 .add(entry(color.log(), 4, 1, 2))
                 .add(entry(color.planks(), 5, 1, 5))
@@ -98,7 +97,7 @@ public class ModChestLootProvider extends SimpleFabricLootTableSubProvider {
     }
 
     private static LootPool.Builder paleGardenPool() {
-        return LootPool.lootPool().setRolls(UniformGenerator.between(4, 9))
+        return LootPool.lootPool().setRolls(ContextIntProviders.between(4, 9))
                 .add(entry(Items.RESIN_CLUMP, 10, 1, 6))
                 .add(entry(ModItems.RESIN_ECHO_CLUMP, 1, 1, 3))
                 .add(entry(Items.RESIN_BRICK, 6, 1, 3))
@@ -122,7 +121,7 @@ public class ModChestLootProvider extends SimpleFabricLootTableSubProvider {
                 .add(entry(ModItems.CREAKED_ARMOR_TRIM, 1, 1, 1));
     }
     private static LootPool.Builder sculkedHousePool() {
-        return LootPool.lootPool().setRolls(UniformGenerator.between(1, 27))
+        return LootPool.lootPool().setRolls(ContextIntProviders.between(1, 27))
                 .add(entry(ModItems.BUNCH_OF_APPLE, 2, 1, 1))
                 .add(entry(ModItems.FLOWTAREM, 1, 1, 3))
                 .add(entry(ModItems.COBBLER, 2, 1, 1))
@@ -158,7 +157,7 @@ public class ModChestLootProvider extends SimpleFabricLootTableSubProvider {
 
     private LootPool.Builder xpBookPool() {
         HolderLookup.RegistryLookup<Enchantment> enchantments = registries.join().lookupOrThrow(Registries.ENCHANTMENT);
-        return LootPool.lootPool().setRolls(ConstantValue.exactly(1))
+        return LootPool.lootPool().setRolls(ContextIntProviders.exactly(1))
                 .when(LootItemRandomChanceCondition.randomChance(0.08f))
                 .add(LootItem.lootTableItem(Items.BOOK)
                         .apply(EnchantRandomlyFunction.randomEnchantment().withOneOf(HolderSet.direct(

@@ -11,11 +11,10 @@ import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.storage.loot.LootPool;
 import net.minecraft.world.level.storage.loot.LootTable;
 import net.minecraft.world.level.storage.loot.entries.LootItem;
-import net.minecraft.world.level.storage.loot.entries.LootPoolSingletonContainer;
+import net.minecraft.world.level.storage.loot.entries.UniformContainerBase;
 import net.minecraft.world.level.storage.loot.functions.SetItemCountFunction;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
-import net.minecraft.world.level.storage.loot.providers.number.ConstantValue;
-import net.minecraft.world.level.storage.loot.providers.number.UniformGenerator;
+import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProviders;
 import net.nikibropol.nbpvanillaplus.NBPVanillaPlus;
 import net.nikibropol.nbpvanillaplus.block.ModBlocks;
 import net.nikibropol.nbpvanillaplus.item.ModItems;
@@ -36,12 +35,12 @@ public class ModArchaeologyLootProvider extends SimpleFabricLootTableSubProvider
         super(output, registries, LootContextParamSets.ARCHAEOLOGY);
     }
 
-    private static LootPoolSingletonContainer.Builder<?> single(ItemLike item, int weight) {
+    private static UniformContainerBase.Builder<?> single(ItemLike item, int weight) {
         return entry(item, weight, 1, 1);
     }
     // brushable block gives only ONE item, so everything must be in one pool (total weight ~1000)
     private static LootPool.Builder fullPool(Color color) {
-        return LootPool.lootPool().setRolls(ConstantValue.exactly(1))
+        return LootPool.lootPool().setRolls(ContextIntProviders.exactly(1))
                 .add(single(color.petals(), 150))
                 .add(single(color.sapling(), 125))
                 .add(single(color.disc_fragment(), 50))

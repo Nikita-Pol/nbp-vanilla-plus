@@ -71,7 +71,11 @@ public class ReinforceShulkerBoxBlockEntityRenderer implements BlockEntityRender
         poseStack.mulPose(TRANSFORMATIONS.get(state.direction).getMatrix());
         this.model.setupAnim(state.progress);
         submitNodeCollector.submitModel(this.model, state.progress, poseStack, state.lightCoords,
-                OverlayTexture.NO_OVERLAY, -1, sprite, this.sprites, 0, state.breakProgress);
+                OverlayTexture.NO_OVERLAY, -1, sprite, this.sprites, 0);
+        if (state.breakProgress != null) {
+            submitNodeCollector.order(1).submitCrumblingOverlay(this.model, state.progress, poseStack,
+                    sprite.renderType(this.model.renderType()), state.lightCoords, OverlayTexture.NO_OVERLAY, -1, state.breakProgress);
+        }
         poseStack.popPose();
     }
 

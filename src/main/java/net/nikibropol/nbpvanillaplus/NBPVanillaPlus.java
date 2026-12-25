@@ -5,7 +5,6 @@ import me.shedaniel.autoconfig.AutoConfig;
 import me.shedaniel.autoconfig.serializer.GsonConfigSerializer;
 import net.fabricmc.api.ModInitializer;
 
-import net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry;
 import net.fabricmc.fabric.api.loot.v3.LootTableEvents;
 import net.fabricmc.fabric.api.object.builder.v1.entity.FabricDefaultAttributeRegistry;
 import net.minecraft.resources.Identifier;
@@ -77,7 +76,6 @@ public class NBPVanillaPlus implements ModInitializer {
 		EchoArmorEffects.register();
 
 		ModPotions.registerPotions();
-		ModPotionRecipes.registerPotionRecipes();
 
 		ModVillagers.register();
 
