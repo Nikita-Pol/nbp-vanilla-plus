@@ -8,6 +8,7 @@ import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.Items;
 import net.nikibropol.nbpvanillaplus.NBPVanillaPlus;
+import net.nikibropol.nbpvanillaplus.config.ModConfig;
 
 public class ClockHUD {
     public static void register() {
@@ -19,11 +20,12 @@ public class ClockHUD {
     }
 
     private static void render(GuiGraphicsExtractor graphics, DeltaTracker tickCounter) {
+
         Minecraft mc = Minecraft.getInstance();
         if (mc.player == null || mc.gui.hud.isHidden()) return;
 
-        boolean hasClock = mc.player.getInventory().contains(itemStack -> itemStack.is(Items.CLOCK));
-        if (!hasClock) return;
+        if (!UtilHUD.hasItem(mc.player, itemStack ->
+                itemStack.is(Items.CLOCK), ModConfig.get().hud.clockMode)) return;
 
         assert mc.level != null;
         var dayCounter = mc.level.getDefaultClockTime();
@@ -34,8 +36,10 @@ public class ClockHUD {
         int screenWidth = graphics.guiWidth();
         int screenHeight = graphics.guiHeight();
 
+
         int x = (screenWidth - textWidth) / 2;
-        int y = screenHeight - 70;
+
+        int y = screenHeight - ModConfig.get().hud.clockOffsetY;
 
         graphics.text(mc.font, text, x, y, -1, true);
     }

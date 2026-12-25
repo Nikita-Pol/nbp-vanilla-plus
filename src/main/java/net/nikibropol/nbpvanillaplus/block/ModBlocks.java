@@ -1,5 +1,6 @@
 package net.nikibropol.nbpvanillaplus.block;
 
+import net.minecraft.world.level.block.state.properties.BedPart;
 import net.minecraft.core.Registry;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -34,6 +35,7 @@ import java.util.function.Function;
 public class ModBlocks {
     public static final Map<DyeColor, Block> REINFORCED_SHULKER_BOXES = new EnumMap<>(DyeColor.class);
     public static final Block REINFORCED_SHULKER_BOX;
+    public static final Map<DyeColor, Block> AMETHYST_BEDS = new EnumMap<>(DyeColor.class);
 
     static {
         for (DyeColor color : DyeColor.values()) {
@@ -46,6 +48,10 @@ public class ModBlocks {
                 properties -> new ReinforcedShulkerBoxBlock(null, properties
                         .strength(50f, 5000f).noOcclusion().dynamicShape()
                         .requiresCorrectToolForDrops()), Rarity.UNCOMMON, 1, true);
+
+        for (DyeColor color : DyeColor.values()) {
+            AMETHYST_BEDS.put(color, registerAmethystBed(color));
+        }
     }
 
     public static final Block ECHO_BLOCK = registerBlock("echo_block",
@@ -63,20 +69,20 @@ public class ModBlocks {
     public static final Block REINFORCED_OBSIDIAN = registerBlock("reinforced_obsidian",
             properties -> new Block(properties.strength(200f, 5000f)
                     .requiresCorrectToolForDrops()
-                    .pushReaction(PushReaction.IGNORE)), Rarity.COMMON, 64, true);
+                    .pushReaction(PushReaction.BLOCK)), Rarity.COMMON, 64, true);
     public static final Block DREAMED_OBSIDIAN = registerBlock("dreamed_obsidian",
             properties -> new Block(properties.strength(200f, 5000f)
                     .requiresCorrectToolForDrops()
-                    .pushReaction(PushReaction.IGNORE)), Rarity.COMMON, 64, true);
+                    .pushReaction(PushReaction.BLOCK)), Rarity.COMMON, 64, true);
     public static final Block DREAMED_POWERED_OBSIDIAN = registerBlock("dreamed_powered_obsidian",
             properties -> new Block(properties.strength(250f, 6000f)
                     .requiresCorrectToolForDrops()
-                    .pushReaction(PushReaction.IGNORE)), Rarity.COMMON, 64, true);
+                    .pushReaction(PushReaction.BLOCK)), Rarity.COMMON, 64, true);
 
     public static final Block OBSIDIAN_REDSTONE_LAMP = registerBlock("obsidian_redstone_lamp",
             properties -> new ObsidianRedstoneLampBlock(properties.strength(50f, 1200f)
                     .requiresCorrectToolForDrops()
-                    .pushReaction(PushReaction.IGNORE)
+                    .pushReaction(PushReaction.BLOCK)
                     .lightLevel(state -> state.getValue(ObsidianRedstoneLampBlock.LIT) ? 15 : 0)));
 
     public static final Block ECHO_VINES = registerBlockWithoutBlockItem("echo_vines",
@@ -527,6 +533,19 @@ public class ModBlocks {
         return Registry.register(BuiltInRegistries.BLOCK, Identifier.fromNamespaceAndPath(NBPVanillaPlus.MOD_ID, name), toRegister);
     }
 
+
+    private static Block registerAmethystBed(DyeColor color) {
+        String name = color.getSerializedName() + "_amethyst_bed";
+        Block bed = registerBlockWithoutBlockItem(name, properties -> new AmethystBedBlock(color, properties
+                .mapColor(state -> state.getValue(BedBlock.PART) == BedPart.FOOT ? color.getMapColor() : MapColor.WOOL)
+                .strength(0.2f).bounceRestitution(0.75f).noOcclusion()
+                .sound(SoundType.AMETHYST).pushReaction(PushReaction.DESTROY)));
+        // BedItem places both halves
+        Registry.register(BuiltInRegistries.ITEM, Identifier.fromNamespaceAndPath(NBPVanillaPlus.MOD_ID, name),
+                new BedItem(bed, new Item.Properties().useBlockDescriptionPrefix().rarity(Rarity.UNCOMMON).stacksTo(1)
+                        .setId(ResourceKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath(NBPVanillaPlus.MOD_ID, name)))));
+        return bed;
+    }
 
     private static BlockBehaviour.Properties wallVariant(BlockBehaviour.Properties properties, Block standing, boolean copyMapColor) {
         return properties.overrideLootTable(standing.getLootTable())

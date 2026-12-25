@@ -11,7 +11,6 @@ import net.nikibropol.nbpvanillaplus.NBPVanillaPlus;
 import net.nikibropol.nbpvanillaplus.sound.ModAmbientSounds;
 import net.nikibropol.nbpvanillaplus.sound.ModSounds;
 
-import java.util.List;
 import java.util.concurrent.CompletableFuture;
 
 public class ModSoundsProvider extends FabricSoundsProvider {
@@ -19,8 +18,6 @@ public class ModSoundsProvider extends FabricSoundsProvider {
     public ModSoundsProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> registriesFuture) {
         super(output, registriesFuture);
     }
-
-    private static final int MOD_TRACK_WEIGHT = 5;
 
     @Override
     protected void configure(HolderLookup.Provider registryLookup, SoundExporter exporter) {
@@ -49,24 +46,21 @@ public class ModSoundsProvider extends FabricSoundsProvider {
         exporter.add(ModSounds.JUST_A_MEMORY, SoundTypeBuilder.of(ModSounds.JUST_A_MEMORY.value())
                 .sound(SoundTypeBuilder.RegistrationBuilder
                         .ofFile(Identifier.fromNamespaceAndPath(NBPVanillaPlus.MOD_ID, "just_a_memory")).stream(true)));
+        exporter.add(ModSounds.MUSIC_BOXY, SoundTypeBuilder.of(ModSounds.MUSIC_BOXY.value())
+                .sound(SoundTypeBuilder.RegistrationBuilder
+                        .ofFile(Identifier.fromNamespaceAndPath(NBPVanillaPlus.MOD_ID, "music_boxy")).stream(true)));
 
         ModAmbientSounds.playlists().forEach(playlist ->
-                playlist(exporter, playlist.event(), playlist.vanilla(), playlist.files().toArray(String[]::new)));
+                playlist(exporter, playlist.event(), playlist.files().toArray(String[]::new)));
     }
 
-    private static void playlist(SoundExporter exporter, Holder.Reference<SoundEvent> event,
-                                 List<String> vanillaEvents, String... files) {
+    private static void playlist(SoundExporter exporter, Holder.Reference<SoundEvent> event, String... files) {
         SoundTypeBuilder builder = SoundTypeBuilder.of(event.value())
                 .subtitle(null);
         for (String file : files) {
             builder.sound(SoundTypeBuilder.RegistrationBuilder
-                    .ofFile(Identifier.fromNamespaceAndPath(NBPVanillaPlus.MOD_ID, file))
-                    .stream(true)
-                    .weight(MOD_TRACK_WEIGHT));
-        }
-        for (String vanilla : vanillaEvents) {
-            builder.sound(SoundTypeBuilder.RegistrationBuilder
-                    .ofEvent(SoundEvent.createVariableRangeEvent(Identifier.withDefaultNamespace(vanilla))));
+                    .ofFile(file.contains(":") ? Identifier.parse(file) : NBPVanillaPlus.id(file))
+                    .stream(true));
         }
         exporter.add(event, builder);
     }

@@ -3,13 +3,19 @@ package net.nikibropol.nbpvanillaplus.datagen;
 import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.SimpleFabricLootTableSubProvider;
 import net.minecraft.core.HolderLookup;
+import net.minecraft.core.HolderSet;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.level.storage.loot.LootPool;
 import net.minecraft.world.level.storage.loot.LootTable;
+import net.minecraft.world.level.storage.loot.entries.LootItem;
+import net.minecraft.world.level.storage.loot.functions.EnchantRandomlyFunction;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
+import net.minecraft.world.level.storage.loot.predicates.LootItemRandomChanceCondition;
+import net.minecraft.world.level.storage.loot.providers.number.ConstantValue;
 import net.minecraft.world.level.storage.loot.providers.number.UniformGenerator;
 import net.nikibropol.nbpvanillaplus.NBPVanillaPlus;
 import net.nikibropol.nbpvanillaplus.block.ModBlocks;
@@ -36,8 +42,11 @@ public class ModChestLootProvider extends SimpleFabricLootTableSubProvider {
                 Identifier.fromNamespaceAndPath(NBPVanillaPlus.MOD_ID, "chests/sculked_house"));
     }
 
+    private final CompletableFuture<HolderLookup.Provider> registries;
+
     public ModChestLootProvider(FabricPackOutput output, CompletableFuture<HolderLookup.Provider> registryLookupFuture) {
         super(output, registryLookupFuture, LootContextParamSets.CHEST);
+        this.registries = registryLookupFuture;
     }
 
     public static LootTable.Builder addDreamLoot(LootTable.Builder table) {
@@ -49,17 +58,19 @@ public class ModChestLootProvider extends SimpleFabricLootTableSubProvider {
                 .withPool(rare(ModItems.ECHO_UPGRADE_SMITHING_TEMPLATE, 0.001f, 1, 1))
                 .withPool(rare(ModItems.ECHO_INGOT, 0.0001f, 1, 1))
                 .withPool(rare(ModBlocks.DREAMED_POWERED_OBSIDIAN, 0.1f, 1, 1))
-                .withPool(rare(ModItems.FUSED_ECHO_SHARD, 0.15f, 1, 2));
+                .withPool(rare(ModItems.FUSED_ECHO_SHARD, 0.15f, 1, 2))
+                .withPool(rare(ModItems.DREAM_ARMOR_TRIM, 0.05f, 1, 1))
+                .withPool(rare(ModItems.MUSIC_BOXY_MUSIC_DISC, 0.05f, 1, 1));
     }
 
     public static LootTable.Builder addEchoLoot(LootTable.Builder table) {
         return table
                 .withPool(rare(Items.ECHO_SHARD, 0.075f, 1, 2))
-                .withPool(rare(ModItems.ECHO_SCRAP, 0.01f, 1, 1))
-                .withPool(rare(ModItems.AMETHYST_UPGRADE_SMITHING_TEMPLATE, 0.02f, 1, 1))
-                .withPool(rare(ModItems.ECHO_UPGRADE_SMITHING_TEMPLATE, 0.001f, 1, 1))
+                .withPool(rare(ModItems.ECHO_SCRAP, 0.005f, 1, 1))
+                .withPool(rare(ModItems.AMETHYST_UPGRADE_SMITHING_TEMPLATE, 0.01f, 1, 1))
+                .withPool(rare(ModItems.ECHO_UPGRADE_SMITHING_TEMPLATE, 0.0002f, 1, 1))
                 .withPool(rare(ModItems.ECHO_INGOT, 0.0001f, 1, 1))
-                .withPool(rare(ModBlocks.DREAMED_POWERED_OBSIDIAN, 0.1f, 1, 1))
+                .withPool(rare(ModBlocks.DREAMED_POWERED_OBSIDIAN, 0.02f, 1, 1))
                 .withPool(rare(ModItems.FUSED_ECHO_SHARD, 0.15f, 1, 2));
     }
 
@@ -107,7 +118,8 @@ public class ModChestLootProvider extends SimpleFabricLootTableSubProvider {
                 .add(entry(Items.COPPER_INGOT, 2, 1, 2))
                 .add(entry(ModItems.ECHO_FRAGMENT, 1, 1, 2))
                 .add(entry(ModItems.ECHO_ARROW, 2, 1, 3))
-                .add(entry(ModItems.INTO_SILENCE_MUSIC_DISC, 1, 1,1));
+                .add(entry(ModItems.INTO_SILENCE_MUSIC_DISC, 1, 1,1))
+                .add(entry(ModItems.CREAKED_ARMOR_TRIM, 1, 1, 1));
     }
     private static LootPool.Builder sculkedHousePool() {
         return LootPool.lootPool().setRolls(UniformGenerator.between(1, 27))
@@ -138,14 +150,28 @@ public class ModChestLootProvider extends SimpleFabricLootTableSubProvider {
                 .add(entry(Items.ECHO_SHARD, 1, 1, 3))
                 .add(entry(ModItems.ECHO_FRAGMENT, 2, 1, 6))
                 .add(entry(ModItems.ECHO_ARROW, 3, 1, 3))
+                .add(entry(ModItems.LIGHT_SCANNER, 2, 1, 1))
                 .add(entry(ModItems.ONLY_ONCE_MORE_MUSIC_DISC, 1, 1,1))
-                .add(entry(ModItems.DUSK_TO_DAWN_MUSIC_DISC, 2, 1,1));
+                .add(entry(ModItems.DUSK_TO_DAWN_MUSIC_DISC, 2, 1,1))
+                .add(entry(ModItems.SCULKED_ARMOR_TRIM, 1, 1, 1));
+    }
+
+    private LootPool.Builder xpBookPool() {
+        HolderLookup.RegistryLookup<Enchantment> enchantments = registries.join().lookupOrThrow(Registries.ENCHANTMENT);
+        return LootPool.lootPool().setRolls(ConstantValue.exactly(1))
+                .when(LootItemRandomChanceCondition.randomChance(0.08f))
+                .add(LootItem.lootTableItem(Items.BOOK)
+                        .apply(EnchantRandomlyFunction.randomEnchantment().withOneOf(HolderSet.direct(
+                                enchantments.getOrThrow(ModEnchantments.MOB_XP_BOOST),
+                                enchantments.getOrThrow(ModEnchantments.BLOCK_XP_BOOST)))));
     }
 
     @Override
     public void generate(BiConsumer<ResourceKey<LootTable>, LootTable.Builder> output) {
         for (Color color : COLORS) {
-            output.accept(houseLoot(color.name()), addDreamLoot(LootTable.lootTable().withPool(mainPool(color))));
+            output.accept(houseLoot(color.name()),
+                    addDreamLoot(LootTable.lootTable().withPool(mainPool(color)))
+                            .withPool(xpBookPool()));
         }
 
         output.accept(paleGardenLoot(), addEchoLoot(LootTable.lootTable().withPool(paleGardenPool())));

@@ -1,5 +1,7 @@
 package net.nikibropol.nbpvanillaplus.datagen;
 
+import net.minecraft.world.level.block.state.properties.BedPart;
+import net.minecraft.world.level.block.BedBlock;
 import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricBlockLootSubProvider;
 import net.fabricmc.fabric.api.loot.v3.LootTableEvents;
@@ -145,6 +147,8 @@ public class ModBlockLootTableProvider extends FabricBlockLootSubProvider {
         dropSelf(ModBlocks.DREAMED_POWERED_OBSIDIAN);
         dropSelf(ModBlocks.OBSIDIAN_REDSTONE_LAMP);
         dropSelf(ModBlocks.DREAM_ECHO_STATUE);
+        ModBlocks.AMETHYST_BEDS.values().forEach(bed ->
+                add(bed, block -> createSinglePropConditionTable(block, BedBlock.PART, BedPart.HEAD)));
 
         this.add(ModBlocks.STRANGE_BEETROOT_CROP, this.createCropDrops(ModBlocks.STRANGE_BEETROOT_CROP, ModItems.STRANGE_BEETROOT,
                 ModItems.STRANGE_BEETROOT_SEEDS, LootItemBlockStatePropertyCondition.hasBlockStateProperties(ModBlocks.STRANGE_BEETROOT_CROP)

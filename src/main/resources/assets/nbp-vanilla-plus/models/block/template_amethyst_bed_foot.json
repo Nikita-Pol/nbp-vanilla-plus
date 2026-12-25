@@ -1,0 +1,62 @@
+{
+	"format_version": "26.3",
+	"credit": "Made with Blockbench",
+	"parent": "minecraft:block/template_bed",
+	"textures": {
+		"leg": "nbp-vanilla-plus:block/amethyst_bed_leg",
+		"frame": "nbp-vanilla-plus:block/amethyst_bed_down",
+		"particle": "minecraft:block/amethyst_block",
+		"up": "minecraft:block/purple_bed_foot_up",
+		"east": "minecraft:block/purple_bed_foot_east",
+		"west": "minecraft:block/purple_bed_foot_west",
+		"south": "minecraft:block/purple_bed_foot_south"
+	},
+	"elements": [
+		{
+			"name": "mattress",
+			"from": [0, 5, 0],
+			"to": [16, 9, 16],
+			"faces": {
+				"east": {"uv": [0, 7, 16, 11], "texture": "#east", "cullface": "east"},
+				"south": {"uv": [0, 7, 16, 11], "texture": "#south", "cullface": "south"},
+				"west": {"uv": [0, 7, 16, 11], "texture": "#west", "cullface": "west"},
+				"up": {"uv": [0, 0, 16, 16], "texture": "#up"}
+			}
+		},
+		{
+			"name": "frame",
+			"from": [0, 3, 0],
+			"to": [16, 5, 16],
+			"faces": {
+				"east": {"uv": [0, 11, 16, 13], "texture": "#frame", "cullface": "east"},
+				"south": {"uv": [0, 11, 16, 13], "texture": "#frame", "cullface": "south"},
+				"west": {"uv": [0, 11, 16, 13], "texture": "#frame", "cullface": "west"},
+				"down": {"uv": [0, 0, 16, 16], "texture": "#frame"}
+			}
+		},
+		{
+			"name": "leg_west",
+			"from": [0, 0, 13],
+			"to": [3, 3, 16],
+			"faces": {
+				"north": {"uv": [0, 4, 3, 7], "texture": "#leg"},
+				"east": {"uv": [0, 0, 3, 3], "texture": "#leg"},
+				"south": {"uv": [13, 5, 16, 8], "texture": "#leg", "cullface": "south"},
+				"west": {"uv": [13, 1, 16, 4], "texture": "#leg", "cullface": "west"},
+				"down": {"uv": [13, 13, 16, 16], "texture": "#leg", "cullface": "down"}
+			}
+		},
+		{
+			"name": "leg_east",
+			"from": [13, 0, 13],
+			"to": [16, 3, 16],
+			"faces": {
+				"north": {"uv": [1, 5, 4, 8], "texture": "#leg"},
+				"east": {"uv": [1, 1, 4, 4], "texture": "#leg", "cullface": "east"},
+				"south": {"uv": [12, 4, 15, 7], "texture": "#leg", "cullface": "south"},
+				"west": {"uv": [12, 0, 15, 3], "texture": "#leg"},
+				"down": {"uv": [12, 12, 15, 15], "texture": "#leg", "cullface": "down"}
+			}
+		}
+	]
+}

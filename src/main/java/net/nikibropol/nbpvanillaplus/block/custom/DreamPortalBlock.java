@@ -21,6 +21,7 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 import net.nikibropol.nbpvanillaplus.block.ModBlocks;
 import net.nikibropol.nbpvanillaplus.worldgen.dimension.DreamPortalShape;
 import net.nikibropol.nbpvanillaplus.worldgen.dimension.ModDimensions;
+import net.nikibropol.nbpvanillaplus.worldgen.dimension.PortalLocations;
 
 public class DreamPortalBlock extends Block implements Portal {
     public static final EnumProperty<Direction.Axis> AXIS = BlockStateProperties.HORIZONTAL_AXIS;
@@ -105,6 +106,7 @@ public class DreamPortalBlock extends Block implements Portal {
             Direction.Axis a = dest.getBlockState(best).getValue(AXIS);
             Direction left = a == Direction.Axis.X ? Direction.WEST : Direction.NORTH;
             while (dest.getBlockState(best.relative(left)).is(ModBlocks.DREAM_PORTAL)) best = best.relative(left);
+            PortalLocations.add(dest, best);
             return best;
         }
 

@@ -8,10 +8,11 @@ import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
-import net.minecraft.world.entity.player.Inventory;
-import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.level.LightLayer;
 import net.nikibropol.nbpvanillaplus.NBPVanillaPlus;
+import net.nikibropol.nbpvanillaplus.config.ModConfig;
+import net.nikibropol.nbpvanillaplus.item.ModItems;
 import net.nikibropol.nbpvanillaplus.item.custom.LightScannerItem;
 
 public class LightScannerHUD {
@@ -24,35 +25,27 @@ public class LightScannerHUD {
         );
     }
 
-    private static boolean hasActiveScanner(Inventory inventory) {
-        for (int slotIndex = 0; slotIndex < inventory.getContainerSize(); slotIndex++) {
-            ItemStack stack = inventory.getItem(slotIndex);
-            if (stack.getItem() instanceof LightScannerItem && LightScannerItem.isHudEnabled(stack)) {
-                return true;
-            }
-        }
-        return false;
-    }
-
     private static void render(GuiGraphicsExtractor graphics, DeltaTracker deltaTracker) {
-        Minecraft minecraft = Minecraft.getInstance();
-        if (minecraft.player == null || minecraft.level == null || minecraft.gui.hud.isHidden()) {
-            return;
-        }
-        if (!hasActiveScanner(minecraft.player.getInventory())) {
+        Minecraft mc = Minecraft.getInstance();
+        if (mc.player == null || mc.level == null || mc.gui.hud.isHidden()) {
             return;
         }
 
-        BlockPos position = minecraft.player.blockPosition();
-        int blockLight = minecraft.level.getBrightness(LightLayer.BLOCK, position);
+        if (!UtilHUD.hasItem(mc.player, itemStack ->
+                        itemStack.is(ModItems.LIGHT_SCANNER) && LightScannerItem.isHudEnabled(itemStack),
+                ModConfig.get().hud.lightScannerMode))
+            return;
+
+        BlockPos position = mc.player.blockPosition();
+        int blockLight = mc.level.getBrightness(LightLayer.BLOCK, position);
 
         Component text = Component.translatable("hud.nbp-vanilla-plus.light_scanner", blockLight);
         int color = blockLight == 0 ? 0xFFFF5555 : 0xFFFFFFFF;
 
-        int textWidth = minecraft.font.width(text);
+        int textWidth = mc.font.width(text);
         int x = (graphics.guiWidth() - textWidth) / 2;
-        int y = graphics.guiHeight() - 93;
+        int y = graphics.guiHeight() - ModConfig.get().hud.lightScannerOffsetY;
 
-        graphics.text(minecraft.font, text, x, y, color, true);
+        graphics.text(mc.font, text, x, y, color, true);
     }
 }

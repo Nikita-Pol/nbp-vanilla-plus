@@ -2,6 +2,7 @@ package net.nikibropol.nbpvanillaplus.worldgen.dimension;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.block.state.BlockState;
 import net.nikibropol.nbpvanillaplus.block.custom.DreamPortalBlock;
@@ -63,6 +64,7 @@ public record DreamPortalShape(Direction.Axis axis, BlockPos bottomLeft, int wid
         for (int i = 0; i < width; i++)
             for (int j = 0; j < height; j++)
                 level.setBlock(bottomLeft.relative(right, i).above(j), portal, 18);
+        if (level instanceof ServerLevel serverLevel) PortalLocations.add(serverLevel, bottomLeft);
     }
 
     public boolean isAlreadyActive(LevelAccessor level) {

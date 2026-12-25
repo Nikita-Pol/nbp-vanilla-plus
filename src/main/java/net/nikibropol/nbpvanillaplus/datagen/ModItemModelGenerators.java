@@ -8,6 +8,8 @@ import net.minecraft.client.data.models.model.ModelTemplates;
 import net.minecraft.client.data.models.model.TextureMapping;
 import net.minecraft.client.renderer.item.ItemModel;
 import net.minecraft.client.renderer.item.RangeSelectItemModel;
+import net.minecraft.client.renderer.item.properties.numeric.CompassAngle;
+import net.minecraft.client.renderer.item.properties.numeric.CompassAngleState;
 import net.minecraft.client.renderer.item.properties.select.ComponentContents;
 import net.minecraft.resources.Identifier;
 import net.nikibropol.nbpvanillaplus.NBPVanillaPlus;
@@ -44,6 +46,11 @@ public class ModItemModelGenerators extends ItemModelGenerators {
                 TextureMapping.layer0(TextureMapping.getItemTexture(ModItems.LIGHT_SCANNER, suffix)),
                 itemModelGenerators.modelOutput);
         return modelId;
+    }
+    static void generatePortalCompass(ItemModelGenerators itemModelGenerators) {
+        itemModelGenerators.itemModelOutput.accept(ModItems.PORTAL_COMPASS, ItemModelUtils.rangeSelect(
+                new CompassAngle(true, CompassAngleState.CompassTarget.LODESTONE), 32.0F,
+                itemModelGenerators.createCompassModels(ModItems.PORTAL_COMPASS)));
     }
 
     static void generateRecoveryShardModels(ItemModelGenerators itemModelGenerators) {

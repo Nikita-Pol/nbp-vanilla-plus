@@ -27,6 +27,8 @@ public class ModJukeboxSongs {
             Identifier.fromNamespaceAndPath(NBPVanillaPlus.MOD_ID,"into_silence"));
     public static final ResourceKey<JukeboxSong> JUST_A_MEMORY_KEY = ResourceKey.create(Registries.JUKEBOX_SONG,
             Identifier.fromNamespaceAndPath(NBPVanillaPlus.MOD_ID,"just_a_memory"));
+    public static final ResourceKey<JukeboxSong> MUSIC_BOXY_KEY = ResourceKey.create(Registries.JUKEBOX_SONG,
+            Identifier.fromNamespaceAndPath(NBPVanillaPlus.MOD_ID,"music_boxy"));
 
     public static void bootstrap(BootstrapContext<JukeboxSong> context){
         register(context, ONLY_ONCE_MORE_KEY, ModSounds.ONLY_ONCE_MORE, 160,14);
@@ -36,6 +38,7 @@ public class ModJukeboxSongs {
         register(context, DREAMS_KEY, ModSounds.DREAMS, 187,8);
         register(context, INTO_SILENCE_KEY, ModSounds.INTO_SILENCE, 242,10);
         register(context, JUST_A_MEMORY_KEY, ModSounds.JUST_A_MEMORY, 160,5);
+        register(context, MUSIC_BOXY_KEY, ModSounds.MUSIC_BOXY, 180,4);
     }
 
 
