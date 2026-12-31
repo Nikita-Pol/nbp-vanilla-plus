@@ -83,6 +83,8 @@ public class ModChestLootProvider extends SimpleFabricLootTableSubProvider {
                 .add(entry(color.disc_fragment(), 1, 1, 1))
                 .add(entry(color.dye(), 3, 1, 3))
                 .add(entry(color.candle(), 2, 1, 3))
+                .add(entry(color.terracotta(), 2, 1, 3))
+                .add(entry(color.cushion(), 2, 1, 2))
 
                 .add(entry(ModItems.DREAM_SEEDS, 3, 1, 3))
                 .add(entry(ModItems.ECHO_FRAGMENT, 1, 1, 2))
