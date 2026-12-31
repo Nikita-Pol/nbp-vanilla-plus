@@ -72,7 +72,7 @@ public class ModBlocks {
                     .requiresCorrectToolForDrops()
                     .pushReaction(PushReaction.IMMOVEABLE)), Rarity.COMMON, 64, true);
     public static final Block DREAMED_OBSIDIAN = registerBlock("dreamed_obsidian",
-            properties -> new Block(properties.strength(200f, 5000f)
+            properties -> new Block(properties.strength(210f, 5000f)
                     .requiresCorrectToolForDrops()
                     .pushReaction(PushReaction.IMMOVEABLE)), Rarity.COMMON, 64, true);
     public static final Block DREAMED_POWERED_OBSIDIAN = registerBlock("dreamed_powered_obsidian",

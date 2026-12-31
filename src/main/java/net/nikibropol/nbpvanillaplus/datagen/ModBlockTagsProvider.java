@@ -158,6 +158,8 @@ public class ModBlockTagsProvider extends FabricTagsProvider.BlockTagsProvider {
                 .add(ModBlocks.getRK(ModBlocks.ECHO_MAGMA))
                 .add(ModBlocks.getRK(ModBlocks.OBSIDIAN_REDSTONE_LAMP))
                 .add(ModBlocks.getRK(ModBlocks.REINFORCED_OBSIDIAN))
+                .add(ModBlocks.getRK(ModBlocks.DREAMED_OBSIDIAN))
+                .add(ModBlocks.getRK(ModBlocks.DREAMED_POWERED_OBSIDIAN))
                 .add(ModBlocks.getRK(ModBlocks.DREAM_ECHO_STATUE))
                 .add(reinforcedShulkerBoxes.toArray(new ResourceKey[0]));
 
@@ -168,10 +170,14 @@ public class ModBlockTagsProvider extends FabricTagsProvider.BlockTagsProvider {
         tag(BlockTags.NEEDS_DIAMOND_TOOL)
                 .add(ModBlocks.getRK(ModBlocks.ECHO_BLOCK))
                 .add(ModBlocks.getRK(ModBlocks.REINFORCED_OBSIDIAN))
+                .add(ModBlocks.getRK(ModBlocks.DREAMED_OBSIDIAN))
+                .add(ModBlocks.getRK(ModBlocks.DREAMED_POWERED_OBSIDIAN))
                 .add(ModBlocks.getRK(ModBlocks.OBSIDIAN_REDSTONE_LAMP));
 
         tag(ModTags.Blocks.NEEDS_ECHO_TOOL)
                 .add(ModBlocks.getRK(ModBlocks.REINFORCED_OBSIDIAN))
+                .add(ModBlocks.getRK(ModBlocks.DREAMED_OBSIDIAN))
+                .add(ModBlocks.getRK(ModBlocks.DREAMED_POWERED_OBSIDIAN))
                 .addTag(BlockTags.NEEDS_DIAMOND_TOOL);
 
         tag(ModTags.Blocks.INCORRECT_FOR_ECHO_TOOL);
