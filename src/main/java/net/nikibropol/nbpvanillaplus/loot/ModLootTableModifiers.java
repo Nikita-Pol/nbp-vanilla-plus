@@ -113,14 +113,14 @@ public class ModLootTableModifiers {
         if (key.identifier().equals(Identifier.withDefaultNamespace("archaeology/ocean_ruin_warm"))) {
             builder.modifyPools(poolBuilder ->
                     poolBuilder.add(LootItem.lootTableItem(ModItems.DREAM_SEEDS)
-                            .when(LootItemRandomChanceCondition.randomChance(0.1f)))
+                            .when(LootItemRandomChanceCondition.randomChance(0.15f)))
             );
         }
 
         if (key.identifier().equals(Identifier.withDefaultNamespace("archaeology/ocean_ruin_cold"))) {
             builder.modifyPools(poolBuilder ->
                     poolBuilder.add(LootItem.lootTableItem(ModItems.DREAM_SEEDS)
-                            .when(LootItemRandomChanceCondition.randomChance(0.1f)))
+                            .when(LootItemRandomChanceCondition.randomChance(0.15f)))
             );
         }
     }
