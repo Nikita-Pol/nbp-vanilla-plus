@@ -2,7 +2,7 @@
 mod.id = "nbpvanillaplus"
 mod.name = "NikiBroPol Vanilla Plus"
 mod.group = "net.nikibropol.nbpvanillaplus"
-mod.version = "1.0.0"
+mod.version = "1.0.1"
 
 deps.fabric_loader = "0.20.1"
 loomx.loom_version = "1.20-SNAPSHOT"

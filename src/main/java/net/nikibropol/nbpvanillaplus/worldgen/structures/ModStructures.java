@@ -72,14 +72,14 @@ public class ModStructures {
         return new StructureDefinition("dream_" + color + "_lake",
                 createVariants("dream_" + color + "_lake", variantDefinitions),
                 ModBiomeTagsProvider.LAKE_TAGS.get(color),
-                15, 6, 3003000 + saltOffset, 1, -5, TerrainAdjustment.NONE);
+                12, 4, 3003000 + saltOffset, 1, -5, TerrainAdjustment.NONE);
     }
 
     private static StructureDefinition createSculkedHouse(String biomeType, int saltOffset, VariantDefinition... variantDefinitions) {
         return new StructureDefinition(biomeType + "_sculked_house",
                 createVariants(biomeType + "_sculked_house", variantDefinitions),
                 ModBiomeTagsProvider.SCULKED_HOUSE_TAGS.get(biomeType),
-                64, 32, 4004000 + saltOffset, 2, 2, TerrainAdjustment.BEARD_THIN);
+                56, 14, 4004000 + saltOffset, 2, 2, TerrainAdjustment.BEARD_THIN);
     }
 
     private static final VariantDefinition[] HOUSE_VARIANTS = {
@@ -131,12 +131,12 @@ public class ModStructures {
         all.add(new StructureDefinition("pale_garden_tower",
                 List.of(Pair.of("pale_garden_tower", 1)),
                 ModBiomeTagsProvider.HAS_PALE_GARDEN_TOWER,
-                30, 15, 2002001, 1, 0, TerrainAdjustment.BEARD_THIN));
+                24, 12, 2002001, 1, 0, TerrainAdjustment.BEARD_THIN));
 
         all.add(new StructureDefinition("pale_garden_house",
                 List.of(Pair.of("pale_garden_house", 1)),
                 ModBiomeTagsProvider.HAS_PALE_GARDEN_HOUSE,
-                40, 20, 2002001, 2, 2, TerrainAdjustment.BEARD_THIN));
+                32, 16, 2002002, 2, 2, TerrainAdjustment.BEARD_THIN));
 
 
 
